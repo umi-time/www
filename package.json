@@ -1,20 +1,16 @@
 {
   "name": "umi-time-website",
   "type": "module",
-
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
-
   "dependencies": {
-    "umi-time": "^1.0.0",
     "astro": "^7.4.14",
-    "mathjax-full": "^3.2.2"
+    "umi-time": "^1.0.0"
   },
-
   "devDependencies": {
     "prettier": "^3.9.6",
     "prettier-plugin-astro": "^1.1.2"
