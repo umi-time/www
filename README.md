@@ -2,7 +2,7 @@
 
 This repository contains the **primary public website for Umi‑Time**, served at:
 
-**https://www.umitime.com**
+**https://umitime.com**
 
 The site provides:
 
@@ -21,7 +21,7 @@ It is built with **Astro** and deployed automatically through the repository’s
 The Umi‑Time Specification is not stored directly in this repository.  
 Instead, the website embeds the canonical spec via a Git submodule pointing to:
 
-**https://github.com/umi-time/spec**
+**https://github.com/umi-time/spec/**
 
 This ensures the website always displays the authoritative version of the specification.
 

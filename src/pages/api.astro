@@ -317,65 +317,209 @@ segmentRefinement(total: number): number`}
             do not modify the underlying Umi‑Time value.
           </p>
 
+          <h3>Formatting</h3>
+
+          <Code
+            code={`format(spec: string): string`}
+            lang="ts"
+            theme="dracula"
+          />
+
+          <p>
+            The <code>format()</code> method converts a <code>UmiTime</code>
+            instance into a textual representation according to a format specification
+            string. Format specifications consist of variable tokens, which insert
+            computed values, and literal characters, which are copied directly into
+            the output.
+          </p>
+
+          <p>
+            Formatting is deterministic and based entirely on the UTC moment
+            represented by the <code>UmiTime</code> instance. Geographic information
+            does not affect date or Umi‑Time field formatting, though it may affect
+            segment and refinement values.
+          </p>
+
+          <h4>Examples</h4>
+
+          <Code
+            code={`ut.format("Uuuu:sss")
+// U082:041
+
+ut.format("yyyy-MM-ddUuuu:sss")
+// 2026-01-01U082:041
+
+ut.format("yyyy-MM-ddUuuu:sssSS")
+// 2026-01-01U082:041.4
+
+ut.format("G24+")
+// S5/24+03`}
+            lang="ts"
+            theme="dracula"
+          />
+
           <h4>Format Tokens</h4>
 
           <p>
-            Tokens fall into two categories: <strong>variable tokens</strong>,
-            which insert computed values, and <strong>literal tokens</strong>,
-            which appear exactly as written in the output.
+            Tokens fall into two categories:
+            <strong>variable tokens</strong>, which insert computed values, and <strong
+              >literal characters</strong
+            >, which appear exactly as written in the output.
           </p>
+
+          <h5>Date Tokens</h5>
+
+          <ul>
+            <li><code>yyyy</code> — four‑digit year</li>
+            <li><code>yy</code> — two‑digit year</li>
+            <li><code>MM</code> — two‑digit month</li>
+            <li><code>M</code> — month</li>
+            <li><code>dd</code> — two‑digit day of month</li>
+            <li><code>d</code> — day of month</li>
+          </ul>
+
+          <h5>Umi‑Time Tokens</h5>
+
+          <ul>
+            <li><code>uuu</code> — umi (000–359), zero‑padded</li>
+            <li><code>u</code> — umi</li>
+            <li>
+              <code>sss</code> — second within the umi (000–239), zero‑padded
+            </li>
+            <li><code>s</code> — second within the umi</li>
+          </ul>
+
+          <h5>Fraction Tokens</h5>
+
+          <p>
+            Fraction tokens represent the fractional portion of the current
+            second. Fractions are truncated to the requested precision and
+            trailing zeros are removed. If truncation removes all significant
+            digits, no fractional portion is emitted.
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Milliseconds</th>
+                <th><code>SSS</code></th>
+                <th><code>SS</code></th>
+                <th><code>S</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>0</td>
+                <td>(empty)</td>
+                <td>(empty)</td>
+                <td>(empty)</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>.002</td>
+                <td>(empty)</td>
+                <td>(empty)</td>
+              </tr>
+              <tr>
+                <td>20</td>
+                <td>.02</td>
+                <td>(empty)</td>
+                <td>(empty)</td>
+              </tr>
+              <tr>
+                <td>250</td>
+                <td>.25</td>
+                <td>.25</td>
+                <td>.2</td>
+              </tr>
+              <tr>
+                <td>402</td>
+                <td>.402</td>
+                <td>.4</td>
+                <td>.4</td>
+              </tr>
+              <tr>
+                <td>900</td>
+                <td>.9</td>
+                <td>.9</td>
+                <td>.9</td>
+              </tr>
+              <tr>
+                <td>999</td>
+                <td>.999</td>
+                <td>.99</td>
+                <td>.9</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h5>Literal Characters</h5>
+
+          <ul>
+            <li><code>U</code> — literal Umi‑Time prefix</li>
+            <li><code>:</code> — separator between umi and second fields</li>
+            <li><code>-</code> — date separator</li>
+          </ul>
+
+          <h5>Segment Tokens</h5>
 
           <ul>
             <li>
-              <strong>Date tokens (variable)</strong>
-              <ul>
-                <li><code>yyyy</code> — 4‑digit year</li>
-                <li><code>MM</code> — 2‑digit month</li>
-                <li><code>dd</code> — 2‑digit day of month</li>
-              </ul>
-            </li>
-
-            <li>
-              <strong>Umi‑Time tokens (variable)</strong>
-              <ul>
-                <li><code>uuu</code> — umi (000–359), zero‑padded</li>
-                <li>
-                  <code>sss</code> — second within the umi (000–239), zero‑padded
-                </li>
-              </ul>
-            </li>
-
-            <li>
-              <strong>Literal tokens</strong>
-              <ul>
-                <li><code>U</code> — literal prefix indicating Umi‑Time</li>
-                <li>
-                  <code>:</code> — literal separator between umi and seconds
-                </li>
-              </ul>
-            </li>
-
-            <li>
-              <strong>Segment tokens (variable)</strong>
-              <ul>
-                <li>
-                  <code>G24</code> — segment suffix (e.g., <code>S19/24</code>)
-                </li>
-              </ul>
-            </li>
-
-            <li>
-              <strong>Refinement tokens (variable)</strong>
-              <ul>
-                <li>
-                  <code>+</code> — refinement offset inside the segment (e.g., <code
-                    >+12</code
-                  >)
-                </li>
-              </ul>
+              <code>G24</code> — segment designation (for example <code
+                >S19/24</code
+              >)
             </li>
           </ul>
 
+          <p>
+            Any value may be supplied after <code>G</code>. For example,
+            <code>G12</code>, <code>G24</code>, and <code>G360</code>
+            divide the day into 12, 24, and 360 equal segments respectively.
+          </p>
+
+          <h5>Refinement Tokens</h5>
+
+          <ul>
+            <li>
+              <code>+</code> — refinement offset within the current segment (for example
+              <code>+12</code>)
+            </li>
+          </ul>
+
+          <h4>Combining Tokens</h4>
+
+          <p>
+            Tokens may be freely combined with literal characters to produce
+            custom output formats.
+          </p>
+
+          <Code
+            code={`yyyy-MM-ddUuuu:sssSS
+2026-01-01U082:041.4
+
+Uuuu:sssG24+
+U082:041S5/24+03`}
+            lang="text"
+            theme="dracula"
+          />
+
+          <h4>Notes</h4>
+
+          <ul>
+            <li>Formatting operates on UTC values.</li>
+            <li>Fraction tokens never emit trailing zeros.</li>
+            <li>
+              Fraction tokens emit no value when truncation removes all
+              significant digits.
+            </li>
+            <li>
+              Format specifications may freely mix Gregorian date fields and
+              Umi‑Time fields.
+            </li>
+          </ul>
+
+          <h4>Predefined Specifiers</h4>
+          
           <p>
             The predefined specifiers below combine these tokens into commonly
             used Umi‑Time formats.
