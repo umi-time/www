@@ -1,17 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import mapDemoHtml from '../content/world-map.html?raw';
-import { fingerprint } from "../scripts/utils/fingerprint.js";
 ---
 
 <Base>
-  <slot slot="head">
-    <link rel="stylesheet" href={fingerprint("/css/button.css")} />
-    <link rel="stylesheet" href={fingerprint("/css/world-map.css")} />
+  <umi-demo-world-map></umi-demo-world-map>
 
-    <script src="../scripts/world-map.js"></script>
-  </slot>
-
-  <div set:html={mapDemoHtml}></div>
-
+  <script type="module">
+    import "@umi-time/widgets"
+  </script>
 </Base>
