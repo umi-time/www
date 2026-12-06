@@ -383,8 +383,8 @@ body {
   color: #def;
 }
 
-@media (max-width: 768px) {
-
+/* Collapse header nav & multi-column footer on narrow OR short (landscape) screens */
+@media (max-width: 768px), (max-height: 500px) {
   .umi-nav {
     display: none;
   }
@@ -396,6 +396,7 @@ body {
 
   .mobile-nav {
     display: none;
+    z-index: 1000; /* Ensures the dropdown floats above .control-panel */
   }
 
   .mobile-nav.open {
@@ -404,5 +405,38 @@ body {
 
   .umi-footer-section {
     display: none;
+  }
+}
+
+/* Short viewport (mobile landscape): make header/footer slimmer & switch mobile-nav to multi-column */
+@media (max-height: 500px) {
+  .umi-header .umi-region {
+    padding: 8px 16px;
+    align-items: center;
+  }
+
+  .umi-footer {
+    padding: 8px 0;
+    font-size: 12px;
+  }
+
+  .mobile-nav {
+    top: 52px;
+    right: 16px;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    padding: 0.75rem 1rem;
+  }
+
+  .mobile-nav.open {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem 1.25rem;
+    width: min(92vw, 640px);
+  }
+
+  .mobile-nav-title {
+    margin-top: 0;
+    border-radius: 4px;
   }
 }
