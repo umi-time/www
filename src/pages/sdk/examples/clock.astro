@@ -1,0 +1,208 @@
+---
+import Base from "../../../layouts/Base.astro";
+import ExampleCodePanel from "../../../components/ExampleCodePanel.astro";
+import "../../../styles/landing.css";
+import "../../../styles/example-page.css";
+
+const navigation = [
+  { id: "getting-started", title: "Getting Started" },
+  { id: "basic-usage", title: "Basic Usage" },
+  { id: "updating-attributes", title: "Updating Attributes" },
+  { id: "updating-location", title: "Updating Location" },
+  { id: "resizing-clock", title: "Resizing the Clock" },
+  { id: "related-documentation", title: "Related Documentation" },
+];
+
+const registration = `import "@umi-time/widgets/elements/umi-clock";`;
+
+const minimalHtml = `<umi-clock size="240px"></umi-clock>
+<script type="module" src="./main.js"></script>`;
+
+const basicHtml = `<umi-clock
+  latitude="35.138666"
+  longitude="-120.643473"
+  size="240px"
+  aria-label="Live Umi-Time clock for Pismo Beach, California">
+</umi-clock>`;
+
+const attributesHtml = `<umi-clock id="clock" size="240px"></umi-clock>
+<script type="module" src="./attributes.js"></script>`;
+
+const attributesJs = `import "@umi-time/widgets/elements/umi-clock";
+
+const clock = document.getElementById("clock");
+if (!clock) throw new Error("Missing clock element");
+
+clock.setAttribute("latitude", "40.71");
+clock.setAttribute("longitude", "-74.00");
+clock.setAttribute("size", "260px");`;
+
+const locationHtml = `<umi-clock id="clock" size="240px"></umi-clock>
+<script type="module" src="./location.js"></script>`;
+
+const locationJs = `import "@umi-time/widgets/elements/umi-clock";
+
+const clock = document.getElementById("clock");
+if (!clock) throw new Error("Missing clock element");
+
+clock.setLocation(40.71, -74.00); // New York City`;
+
+const resizingHtml = `<umi-clock id="clock" size="240px"></umi-clock>
+<script type="module" src="./resize.js"></script>`;
+
+const resizingJs = `import "@umi-time/widgets/elements/umi-clock";
+
+const clock = document.getElementById("clock");
+if (!clock) throw new Error("Missing clock element");
+
+clock.setSize("300px");`;
+---
+
+<Base title="Clock Integration Examples">
+  <main class="landing api-examples umi-region umi-pad">
+    <header class="introduction">
+      <h1>Clock Integration Examples</h1>
+      <p class="lead">Add a live Umi‑Time clock to your web application.</p>
+      <p>
+        Learn how to embed and configure the <code>&lt;umi-clock&gt;</code> web
+        component, including its location, display size, and programmatic controls.
+      </p>
+      <p>
+        The clock presents the universal Umi‑Time value alongside optional local
+        interpretation and solar context.
+      </p>
+    </header>
+
+    <nav class="example-nav" aria-labelledby="on-this-page">
+      <h2 id="on-this-page">On this page</h2>
+      <ol>
+        {navigation.map((item) => <li><a href={`#${item.id}`}>{item.title}</a></li>)}
+      </ol>
+    </nav>
+
+    <section class="api-example" id="getting-started" aria-labelledby="getting-started-title">
+      <h2 id="getting-started-title">1. Getting Started</h2>
+      <p>Install the published Web Components package from npm:</p>
+      <ExampleCodePanel code="npm install @umi-time/widgets" title="npm installation" lang="bash" />
+      <p>Alternatively, add the JSR package to a supported project:</p>
+      <ExampleCodePanel code="npx jsr add @umi-time/widgets" title="JSR installation" lang="bash" />
+      <p>
+        Import the clock module in <code>main.js</code>. This registers
+        <code>&lt;umi-clock&gt;</code> automatically; no separate registration is
+        needed. Importing <code>@umi-time/widgets</code> instead registers all
+        widgets.
+      </p>
+      <ExampleCodePanel code={registration} title="clock registration" />
+      <p>
+        Place this HTML in the same directory as <code>main.js</code>. Run it
+        through a bundler or module-aware development environment that resolves
+        package imports; a browser cannot resolve the bare package name on its own.
+      </p>
+      <ExampleCodePanel code={minimalHtml} title="minimal clock HTML" lang="html" />
+    </section>
+
+    <section class="api-example" id="basic-usage" aria-labelledby="basic-usage-title">
+      <h2 id="basic-usage-title">2. Basic Usage</h2>
+      <p>
+        Latitude specifies the north-south location; longitude provides local
+        interpretation. Together they provide solar context. The <code>size</code>
+        attribute controls the clock's dimensions. Location does not change the
+        universal Umi‑Time value.
+      </p>
+      <div class="clock-preview">
+        <umi-clock
+          latitude="35.138666"
+          longitude="-120.643473"
+          size="240px"
+          aria-label="Live Umi-Time clock for Pismo Beach, California"
+        ></umi-clock>
+      </div>
+      <p>After registering the clock as described above, use this markup:</p>
+      <ExampleCodePanel code={basicHtml} title="basic clock HTML" lang="html" />
+    </section>
+
+    <section class="api-example" id="updating-attributes" aria-labelledby="updating-attributes-title">
+      <h2 id="updating-attributes-title">3. Updating Attributes</h2>
+      <p>
+        Standard browser DOM methods can update the clock's location and size.
+        Use this HTML and save the following module as <code>attributes.js</code>:
+      </p>
+      <ExampleCodePanel code={attributesHtml} title="attribute example HTML" lang="html" />
+      <ExampleCodePanel code={attributesJs} title="attribute updates" />
+    </section>
+
+    <section class="api-example" id="updating-location" aria-labelledby="updating-location-title">
+      <h2 id="updating-location-title">4. Updating Location</h2>
+      <p>
+        <code>setLocation(latitude, longitude)</code> updates the clock's local
+        and solar context without changing universal Umi‑Time. Use this HTML and
+        save the following module as <code>location.js</code>:
+      </p>
+      <ExampleCodePanel code={locationHtml} title="location example HTML" lang="html" />
+      <ExampleCodePanel code={locationJs} title="updating location" />
+    </section>
+
+    <section class="api-example" id="resizing-clock" aria-labelledby="resizing-clock-title">
+      <h2 id="resizing-clock-title">5. Resizing the Clock</h2>
+      <p>
+        Set the initial <code>size</code> attribute, then use
+        <code>setSize(size)</code> to change it. Use pixel lengths such as
+        <code>240px</code>: the current component calculates its solar-ring mask
+        in pixels, so other CSS units may not scale the ring correctly.
+      </p>
+      <p>Use this HTML and save the following module as <code>resize.js</code>:</p>
+      <ExampleCodePanel code={resizingHtml} title="resizing example HTML" lang="html" />
+      <ExampleCodePanel code={resizingJs} title="resizing the clock" />
+    </section>
+
+    <section class="api-example" id="related-documentation" aria-labelledby="related-documentation-title">
+      <h2 id="related-documentation-title">6. Related Documentation</h2>
+      <ul class="related-links">
+        <li><a href="https://jsr.io/@umi-time/widgets" target="_blank" rel="noopener noreferrer">Web Components on JSR<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="https://jsr.io/@umi-time/widgets/doc/elements/umi-clock/~/UmiClock" target="_blank" rel="noopener noreferrer">UmiClock API documentation<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="https://github.com/umi-time/umi-widgets" target="_blank" rel="noopener noreferrer">umi-widgets repository<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="/sdk/examples/">SDK Examples</a></li>
+      </ul>
+    </section>
+    <noscript><p>Enable JavaScript to display the clock and use the copy buttons, or select and copy each example manually.</p></noscript>
+  </main>
+</Base>
+
+<script>
+  import "@umi-time/widgets/elements/umi-clock";
+</script>
+
+<style>
+  .clock-preview {
+    margin-top: 1.25rem;
+    padding: 1.25rem;
+    overflow-x: auto;
+    border: 1px solid #dfe5eb;
+    border-radius: 10px;
+    background: #f8fafc;
+  }
+
+  .clock-preview umi-clock {
+    display: block;
+    width: 240px;
+    height: 240px;
+    margin: 0 auto;
+  }
+
+  .related-links {
+    display: grid;
+    gap: 0.4rem;
+    margin: 1rem 0 0;
+    padding-left: 1.25rem;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

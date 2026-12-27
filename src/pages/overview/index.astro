@@ -1,0 +1,321 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../styles/landing.css";
+---
+
+<Base title="Overview">
+  <main class="landing umi-region umi-pad">
+    <header class="introduction">
+      <h1>Understanding Umi‑Time</h1>
+      <p class="lead">One universal time. Different local experiences.</p>
+      <p>
+        Umi‑Time separates the universal measurement of time from the local
+        context in which we experience it.
+      </p>
+    </header>
+
+    <section class="landing-section demonstration" aria-labelledby="demonstration-title">
+      <h2 id="demonstration-title">One moment, around the world</h2>
+      <p>
+        The Umi‑Time value is the same everywhere; longitude gives it local
+        context.
+      </p>
+      <div class="moment">
+        <div class="universal">
+          <span class="eyebrow">Universal Umi‑Time</span>
+          <umi-readout class="universal-value" id="overview-umi-time" seconds>
+            —
+          </umi-readout>
+          <span>One shared value, worldwide</span>
+        </div>
+        <div class="local-context">
+          <p class="eyebrow">Local day phase</p>
+          <ul class="locations">
+            <li data-longitude="-74.01">
+              <span class="location-name">New York</span>
+              <span class="phase" data-phase>
+                —
+              </span>
+              <span class="phase-track" aria-hidden="true">
+                <span></span>
+              </span>
+            </li>
+            <li data-longitude="-0.13">
+              <span class="location-name">London</span>
+              <span class="phase" data-phase>
+                —
+              </span>
+              <span class="phase-track" aria-hidden="true">
+                <span></span>
+              </span>
+            </li>
+            <li data-longitude="139.69">
+              <span class="location-name">Tokyo</span>
+              <span class="phase" data-phase>
+                —
+              </span>
+              <span class="phase-track" aria-hidden="true">
+                <span></span>
+              </span>
+            </li>
+          </ul>
+          <p class="phase-note">
+            Day phases (Φ00–Φ23) show where each location is in its local day.
+            Unlike conventional hours, they're based on longitude rather than
+            civil time zones.
+          </p>
+        </div>
+      </div>
+      <noscript>
+        <p>Enable JavaScript to see the live example.</p>
+      </noscript>
+    </section>
+
+    <section class="landing-section" aria-labelledby="explore-title">
+      <h2 id="explore-title">Explore Umi‑Time</h2>
+      <ul class="card-grid">
+        <li>
+          <a class="resource-card" href="/overview/about/">
+            <svg
+              class="card-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9Z"></path>
+            </svg>
+            <h3>About Umi‑Time</h3>
+            <p>Learn what Umi‑Time is and why it matters.</p>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="resource-card" href="/overview/design/">
+            <svg
+              class="card-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"></path>
+              <path d="m4 7.5 8 4.5 8-4.5M12 12v9"></path>
+            </svg>
+            <h3>Design Principles</h3>
+            <p>Discover the guiding ideas behind Umi‑Time's design.</p>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="resource-card" href="/overview/faq/">
+            <svg
+              class="card-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.8-2.5 2-2.5 4M12 16.5h.01"></path>
+            </svg>
+            <h3>Frequently Asked Questions</h3>
+            <p>Find answers to common questions about Umi‑Time.</p>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="landing-section" aria-labelledby="demos-title">
+      <h2 id="demos-title">Experience Umi‑Time</h2>
+      <ul class="card-grid card-grid-two">
+        <li>
+          <a class="resource-card" href="/clock/">
+            <svg
+              class="card-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 6v6l4 2"></path>
+            </svg>
+            <h3>Live Umi‑Time Clock</h3>
+            <p>
+              See the shared Umi‑Time value on a longitude-oriented dial
+              alongside local solar context.
+            </p>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="resource-card" href="/world-map/">
+            <svg
+              class="card-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"></path>
+              <path d="M9 3v15M15 6v15"></path>
+            </svg>
+            <h3>Umi‑Time World Map</h3>
+            <p>
+              Explore how Umi‑Time varies across the Earth and through the seasons.
+            </p>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+</Base>
+
+<script>
+  import "@umi-time/widgets/elements/umi-readout";
+  import { UmiTime } from "umi-time";
+
+  const universal = document.getElementById("overview-umi-time");
+  const locations = document.querySelectorAll<HTMLElement>("[data-longitude]");
+
+  if (!universal || locations.length !== 3) {
+    throw new Error("The overview time demonstration is incomplete.");
+  }
+
+  universal.textContent = "";
+
+  function updateMoment() {
+    const now = new Date();
+    const time = new UmiTime(now);
+    universal!.setAttribute("value", now.toISOString());
+
+    for (const location of locations) {
+      const longitude = Number(location.dataset.longitude);
+      const phase = location.querySelector<HTMLElement>("[data-phase]");
+      const progress = location.querySelector<HTMLElement>(".phase-track span");
+      if (!Number.isFinite(longitude) || !phase || !progress) {
+        throw new Error("The overview location is incomplete.");
+      }
+
+      const index = time.withLongitude(longitude).segmentIndex(24);
+      phase.textContent = `Φ${String(index).padStart(2, "0")}`;
+      phase.setAttribute("aria-label", `Day phase ${index}`);
+      progress.style.width = `${((index + 1) / 24) * 100}%`;
+    }
+  }
+
+  updateMoment();
+  setInterval(updateMoment, 1000);
+</script>
+
+<style>
+  .demonstration > p {
+    margin: 0 0 1.2rem;
+    color: #555;
+  }
+
+  .moment {
+    display: grid;
+    grid-template-columns: minmax(190px, 0.85fr) minmax(0, 2fr);
+    border: 1px solid #dfe5eb;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .universal {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.5rem;
+    background: #edf4f9;
+    color: #42586a;
+    font-size: 0.85rem;
+  }
+
+  .eyebrow {
+    margin: 0;
+    color: #526579;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .universal-value {
+    margin: 0.35rem 0;
+    color: #1d405c;
+    font-size: 2rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+
+  .local-context {
+    padding: 1.5rem;
+  }
+
+  .locations {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .locations li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .location-name {
+    font-weight: 600;
+  }
+
+  .phase {
+    color: #526579;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .phase-track {
+    height: 4px;
+    margin-top: 0.25rem;
+    overflow: hidden;
+    border-radius: 2px;
+    background: #e6edf2;
+  }
+
+  .phase-track span {
+    display: block;
+    height: 100%;
+    background: #729bb8;
+  }
+
+  .phase-note {
+    margin: 0;
+    color: #687581;
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 700px) {
+    .moment {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,296 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../styles/landing.css";
+---
+
+<Base title="Design Principles: Umi‑Time">
+  <main class="landing design umi-region umi-pad">
+    <header class="introduction">
+      <h1>Umi‑Time Design Principles</h1>
+      <p class="lead">One universal value. Distinct layers of interpretation.</p>
+      <p>
+        Umi‑Time separates the universal representation of time from the local
+        and solar context used to interpret it.
+      </p>
+      <p>
+        These principles guide the specification, its implementations, and the
+        ways Umi‑Time can be presented across different interfaces.
+      </p>
+    </header>
+
+    <section class="landing-section" aria-labelledby="architecture-title">
+      <h2 id="architecture-title">The Layered Architecture</h2>
+      <p>
+        Umi‑Time builds on UTC through four distinct layers. Each has a specific
+        responsibility, allowing universal time, local interpretation, and solar
+        context to remain separate.
+      </p>
+      <dl class="layer-list">
+        <div>
+          <dt>Layer 0: UTC</dt>
+          <dd>The universal time reference.</dd>
+        </div>
+        <div>
+          <dt>Layer 1: Umi‑Time Representation</dt>
+          <dd>Expresses the UTC day as a shared 360‑umi cycle.</dd>
+        </div>
+        <div>
+          <dt>Layer 2: Local Interpretation</dt>
+          <dd>Provides longitude-based local context without changing the universal value.</dd>
+        </div>
+        <div>
+          <dt>Layer 3: Solar Context</dt>
+          <dd>Adds optional astronomical information derived from time and location.</dd>
+        </div>
+      </dl>
+
+      <div class="layer-details">
+        <section aria-labelledby="layer-utc-title">
+          <h3 id="layer-utc-title">Layer 0: UTC</h3>
+          <p>
+            UTC provides the universal temporal reference from which Umi‑Time
+            derives its representation. It is independent of geographic location;
+            civil time-zone and daylight-saving rules are not needed to establish
+            the universal value.
+          </p>
+        </section>
+
+        <section aria-labelledby="layer-representation-title">
+          <h3 id="layer-representation-title">Layer 1: Umi‑Time Representation</h3>
+          <p>
+            Layer 1 expresses the UTC day as a continuous 360‑umi cycle. This
+            choice has three design motivations:
+          </p>
+          <ul>
+            <li><strong>Distinct representation:</strong> A different unit and scale help distinguish Umi‑Time from civil-time notation.</li>
+            <li><strong>Geometric relationship:</strong> The 360-unit cycle relates conceptually to the 360-degree geometry used to describe Earth's rotation.</li>
+            <li><strong>Straightforward conversion:</strong> UTC and universal Umi‑Time are mathematically related without geographic information.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="layer-local-title">
+          <h3 id="layer-local-title">Layer 2: Local Interpretation</h3>
+          <p>
+            Layer 2 provides longitude-based local interpretation independently
+            of civil time zones and daylight-saving rules. This independence
+            allows Umi-Time to function alongside existing systems today without
+            depending on their continued use.
+          </p>
+          <p>
+            Longitude relates the shared universal value to Umi‑Time Noon and
+            Midnight, the Umi‑Day between successive midnights, and its Umi‑Date.
+            The Umi‑Date is the UTC calendar date at that longitude's Umi‑Time
+            Noon. Day phases subdivide the Umi‑Day to interpret the universal
+            value locally; they are not civil hours.
+          </p>
+        </section>
+
+        <section aria-labelledby="layer-solar-title">
+          <h3 id="layer-solar-title">Layer 3: Solar Context</h3>
+          <p>
+            Optional solar context uses time and geographic location to provide
+            astronomical information such as solar position, sunrise, sunset,
+            twilight, and daylight and nighttime periods.
+          </p>
+          <p>
+            It does not alter the universal Umi‑Time value or longitude-based
+            local interpretation. Interfaces may present solar context in
+            different ways or omit it.
+          </p>
+        </section>
+      </div>
+    </section>
+
+    <section class="landing-section" aria-labelledby="presentation-title">
+      <h2 id="presentation-title">Presentation Examples</h2>
+      <p>
+        Umi‑Time's architecture is independent of how it is displayed. Different
+        interfaces can express the same underlying concepts:
+      </p>
+      <ul class="info-grid">
+        <li>
+          <h3>Analog</h3>
+          <p>
+            A circular dial can use longitude-based orientation to show local
+            context alongside the shared value. The <a href="/clock/">Clock demo</a>
+            is one implementation.
+          </p>
+        </li>
+        <li>
+          <h3>Digital and Textual</h3>
+          <p>
+            Text can display the universal value and optionally include day-phase
+            or other local-context information.
+          </p>
+        </li>
+        <li>
+          <h3>Cartographic</h3>
+          <p>
+            Maps can present geographic and solar relationships across locations
+            while preserving a shared universal time reference.
+          </p>
+        </li>
+        <li>
+          <h3>Solar Visualizations</h3>
+          <p>
+            Solar rings, daylight boundaries, and related visualizations can
+            communicate optional solar context without defining the time value.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="landing-section" aria-labelledby="principles-title">
+      <h2 id="principles-title">System Design Principles</h2>
+      <ol class="info-grid principles">
+        <li>
+          <h3>1. Universal First</h3>
+          <p>
+            One universal Umi‑Time value is shared across locations. Local
+            interpretation and solar context must not modify that value.
+          </p>
+        </li>
+        <li>
+          <h3>2. Separation of Concerns</h3>
+          <p>
+            Universal representation, longitude-based local interpretation,
+            and solar context have distinct responsibilities. Implementations
+            should preserve those boundaries.
+          </p>
+        </li>
+        <li>
+          <h3>3. Presentation Independence</h3>
+          <p>
+            No particular analog, digital, textual, or cartographic presentation
+            is fundamental to Umi‑Time. Different interfaces can express the
+            same underlying time model.
+          </p>
+        </li>
+        <li>
+          <h3>4. Predictability</h3>
+          <p>
+            Calculations should follow documented mathematical rules and
+            explicit inputs, without hidden adjustments or unexpected changes
+            to the universal value.
+          </p>
+        </li>
+        <li>
+          <h3>5. Clarity and Restraint</h3>
+          <p>
+            Interfaces should communicate time and context clearly without
+            unnecessary complexity or distracting presentation elements.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="landing-section" aria-labelledby="conclusion-title">
+      <h2 id="conclusion-title">Conclusion</h2>
+      <p>
+        These principles guide Umi‑Time's specification and implementations,
+        preserving a shared universal value while allowing different forms of
+        local interpretation and presentation.
+      </p>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .design .landing-section > p,
+  .layer-details p,
+  .layer-details ul {
+    max-width: 680px;
+    margin: 0.75rem 0 0;
+    color: #555;
+  }
+
+  .layer-list {
+    margin: 1.25rem 0 0;
+    padding: 0.5rem 1.25rem;
+    border: 1px solid #dfe5eb;
+    border-radius: 10px;
+    background: #f5f8fa;
+  }
+
+  .layer-list > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 0.5rem 1.5rem;
+    padding: 0.75rem 0;
+  }
+
+  .layer-list > div + div {
+    border-top: 1px solid #dfe5eb;
+  }
+
+  .layer-list dt,
+  .layer-details h3,
+  .info-grid h3 {
+    color: #1d405c;
+    font-weight: 600;
+  }
+
+  .layer-list dd {
+    margin: 0;
+    color: #526579;
+  }
+
+  .layer-details section {
+    margin-top: 2rem;
+  }
+
+  .layer-details h3 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .layer-details ul {
+    display: grid;
+    gap: 0.4rem;
+    padding-left: 1.25rem;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 2rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .info-grid h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.05rem;
+  }
+
+  .info-grid p {
+    margin: 0;
+    color: #526579;
+  }
+
+  .info-grid a {
+    color: #285d83;
+    text-underline-offset: 0.15em;
+  }
+
+  .info-grid a:hover {
+    color: #1d405c;
+  }
+
+  .info-grid a:focus-visible {
+    outline: 2px solid #356f99;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 700px) {
+    .layer-list > div,
+    .info-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .layer-list > div {
+      gap: 0.2rem;
+    }
+  }
+</style>

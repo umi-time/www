@@ -1,0 +1,167 @@
+---
+import Base from "../../layouts/Base.astro";
+import ExampleCodePanel from "../../components/ExampleCodePanel.astro";
+import "../../styles/landing.css";
+import "../../styles/example-page.css";
+
+const firstValue = `import { UmiTime, UMI_EXTENDED } from "umi-time";
+
+const utc = new Date("2026-09-25T02:51:00Z");
+const umi = new UmiTime(utc);
+
+console.log(umi.format(UMI_EXTENDED));`;
+
+const browserExample = `<script src="https://cdn.jsdelivr.net/npm/umi-time@1.0.1/dist/umi-time.min.js"></script>
+<script>
+  const { UmiTime: UmiTimeValue, UMI_EXTENDED } = window.UmiTime;
+  const utc = new Date("2026-09-25T02:51:00Z");
+  console.log(new UmiTimeValue(utc).format(UMI_EXTENDED));
+</script>`;
+
+const localInterpretation = `import { UmiTime, UMI_EXTENDED } from "umi-time";
+
+const utc = new Date("2026-09-25T02:26:00Z");
+const universal = new UmiTime(utc);
+const newYork = universal.withLongitude(-74.01);
+const greenwich = universal.withLongitude(0);
+
+console.log(universal.format(UMI_EXTENDED));
+console.log(newYork.format(UMI_EXTENDED));
+console.log("New York day phase:", newYork.segmentIndex(24));
+console.log("Greenwich day phase:", greenwich.segmentIndex(24));`;
+---
+
+<Base title="Getting Started with Umi‑Time">
+  <main class="landing api-examples umi-region umi-pad">
+    <header class="introduction">
+      <h1>Getting Started with Umi‑Time</h1>
+      <p class="lead">Your first steps with the Umi‑Time JavaScript library.</p>
+      <p>
+        Install the library, create your first Umi‑Time value, and explore how
+        longitude provides local context without changing the universal time.
+      </p>
+    </header>
+
+    <section class="api-example" aria-labelledby="install-title">
+      <h2 id="install-title">1. Install</h2>
+      <p>Install the JavaScript library from npm or JSR, or use the browser bundle below.</p>
+
+      <h3>npm</h3>
+      <ExampleCodePanel code="npm install umi-time" title="npm installation" lang="bash" />
+      <p>Alternatively, use <code>pnpm add umi-time</code> or <code>yarn add umi-time</code>.</p>
+
+      <h3>JSR</h3>
+      <ExampleCodePanel code="npx jsr add @umi-time/umi-time" title="JSR installation" lang="bash" />
+
+      <p>
+        The examples assume a JavaScript environment that resolves package imports,
+        such as a Node.js project or a web application with a bundler. Run the
+        examples as ES modules (for example, in a <code>.mjs</code> file in
+        Node.js). They use the npm import name <code>umi-time</code>; if you
+        installed from JSR, replace it with <code>@umi-time/umi-time</code> in
+        each import.
+      </p>
+      <p>
+        The npm package includes ES module and CommonJS builds and TypeScript
+        declarations. See the <a href="https://github.com/umi-time/umi-time-js/releases">JavaScript library releases</a>
+        for version history.
+      </p>
+
+      <h3>CDN (browser)</h3>
+      <p>
+        For a standalone browser page, load the version-pinned bundle from
+        jsDelivr, as shown below, or from <a href="https://unpkg.com/umi-time@1.0.1/dist/umi-time.min.js">unpkg</a>.
+        The bundle exposes a <code>UmiTime</code> namespace; its
+        <code>UmiTime</code> property is the class.
+      </p>
+      <ExampleCodePanel code={browserExample} title="browser CDN example" lang="html" output="U042:180" />
+    </section>
+
+    <section class="api-example" aria-labelledby="first-value-title">
+      <h2 id="first-value-title">2. Create your first Umi‑Time value</h2>
+      <p>
+        Create a value from a UTC instant and format it for display. The universal
+        value is derived from UTC and does not depend on location.
+      </p>
+      <ExampleCodePanel code={firstValue} title="creating a Umi-Time value" output="U042:180" />
+    </section>
+
+    <section class="api-example" aria-labelledby="local-interpretation-title">
+      <h2 id="local-interpretation-title">3. Add local interpretation</h2>
+      <p>
+        Use <code>withLongitude()</code> to create a new instance associated
+        with a longitude in degrees, positive east. Longitude provides local
+        interpretation of the same universal instant. It does not change the
+        underlying Umi‑Time value.
+      </p>
+      <ExampleCodePanel code={localInterpretation} title="adding local interpretation" output={`U036:120
+U036:120
+New York day phase: 21
+Greenwich day phase: 2`} />
+      <p>
+        <code>segmentIndex(24)</code> returns a zero-based day-phase index
+        from 0 to 23, which can differ by longitude. In umi-time 1.0.1, segment
+        helpers use whole umi values, so results can differ from full-precision
+        calculations near phase boundaries.
+      </p>
+    </section>
+
+    <section class="landing-section" aria-labelledby="explore-title">
+      <h2 id="explore-title">Explore further</h2>
+      <ul class="card-grid">
+        <li>
+          <a class="resource-card" href="/sdk/api/">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 5a2 2 0 0 1 2-2h13v17H6a2 2 0 0 1-2-2V5ZM4 17a2 2 0 0 1 2-2h13M8 7h7M8 10h7"></path>
+            </svg>
+            <h3>API Reference</h3>
+            <p>Explore JavaScript classes, methods, and formatting options.</p>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="resource-card" href="/sdk/examples/api/">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <path d="m7 9 3 3-3 3M12 15h5"></path>
+            </svg>
+            <h3>JavaScript API Examples</h3>
+            <p>Learn about parsing, formatting, local interpretation, and more.</p>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="resource-card" href="/sdk/examples/solar/">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"></path>
+            </svg>
+            <h3>Solar Geometry Examples</h3>
+            <p>Explore optional solar context derived from date and geographic location.</p>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="landing-section api-example" aria-labelledby="web-components-title">
+      <h2 id="web-components-title">Interested in Web Components?</h2>
+      <p>
+        Umi‑Time also provides reusable web components for displaying and
+        exploring Umi‑Time in web applications.
+      </p>
+      <p>
+        See the <a href="/sdk/examples/clock/">Clock Integration Examples</a>
+        and the <a href="https://jsr.io/@umi-time/widgets/doc">published Web Components documentation</a>.
+      </p>
+    </section>
+    <noscript><p>Enable JavaScript to use the copy buttons, or select and copy each example manually.</p></noscript>
+  </main>
+</Base>
+
+<style>
+  .api-example > h3 {
+    margin: 1.25rem 0 0;
+    font-size: 1rem;
+  }
+</style>

@@ -1,0 +1,206 @@
+---
+import Base from "../../../layouts/Base.astro";
+import ExampleCodePanel from "../../../components/ExampleCodePanel.astro";
+import "../../../styles/landing.css";
+import "../../../styles/example-page.css";
+
+const examples = [
+  {
+    id: "creating-a-value",
+    title: "Creating a Umi‑Time Value",
+    description:
+      "Create a UmiTime instance from a JavaScript Date. Latitude and longitude are optional values with associated uncertainty.",
+    code: `import { UmiTime } from "umi-time";
+
+const now = new Date();
+const basic = new UmiTime(now);
+const located = new UmiTime(
+  now,
+  { value: 35.14, uncertainty: 0 },  // latitude
+  { value: -120.64, uncertainty: 0 } // longitude
+);
+
+console.log(basic.umi, located.umi);`,
+    reference: { href: "/sdk/api/#umitime-class", label: "UmiTime class reference" },
+  },
+  {
+    id: "derived-fields",
+    title: "Derived Fields",
+    description:
+      "Read UTC calendar fields and Umi‑Time fields derived from the same UTC instant.",
+    code: `import { UmiTime } from "umi-time";
+
+const umi = new UmiTime(new Date("2026-09-25T02:51:00Z"));
+
+console.log(umi.year, umi.month, umi.day); // UTC date
+console.log(umi.umi, umi.second);         // umi and second within it`,
+  },
+  {
+    id: "immutability-helpers",
+    title: "Immutability Helpers",
+    description:
+      "The withUTC, withLatitude, and withLongitude methods return new instances rather than changing the original.",
+    code: `import { UmiTime } from "umi-time";
+
+const original = new UmiTime(new Date("2026-09-25T02:51:00Z"));
+const later = original.withUTC(new Date("2026-09-25T02:52:00Z"));
+const located = original.withLatitude(35.14, 0).withLongitude(-120.64, 0);
+
+console.log(original.utc, later.utc);
+console.log(located.latitude, located.longitude);`,
+  },
+  {
+    id: "formatting",
+    title: "Formatting Umi‑Time",
+    description:
+      "Format a fixed UTC instant using compact, extended, date-prefixed, and full formats. The full format also uses the supplied longitude for local context.",
+    code: `import {
+  UmiTime, UMI_COMPACT, UMI_EXTENDED, UMI_DATE_TIME, UMI_CANONICAL_FULL
+} from "umi-time";
+
+const umi = new UmiTime(
+  new Date("2026-09-25T02:51:00Z"),
+  { value: 35.14, uncertainty: 0 },
+  { value: -120.64, uncertainty: 0 }
+);
+
+console.log(umi.format(UMI_COMPACT));
+console.log(umi.format(UMI_EXTENDED));
+console.log(umi.format(UMI_DATE_TIME));
+console.log(umi.format(UMI_CANONICAL_FULL));`,
+    output: `U042180
+U042:180
+2026-09-25U042180
+2026-09-25U042180S18/24+11`,
+    reference: { href: "/sdk/api/#umitime-class", label: "Formatting reference" },
+  },
+  {
+    id: "parsing",
+    title: "Parsing Umi‑Time Strings",
+    description:
+      "Parse compact, extended, date-prefixed, and segment-refined representations. Explicit coordinates can also be supplied as options.",
+    code: `import { UmiTime } from "umi-time";
+
+const values = [
+  UmiTime.parse("042180"),
+  UmiTime.parse("042:180"),
+  UmiTime.parse("2026-09-25U042180"),
+  UmiTime.parse("042180S3/24+12"),
+  UmiTime.parse("042180", { latitude: 35.14, longitude: -120.64 })
+];
+
+for (const value of values) {
+  console.log(value.utc.toISOString(), value.longitude);
+}`,
+    note:
+      "Time-only inputs are anchored to January 1, 1970 UTC by this library; they do not supply a calendar date. A segment and refinement can provide an approximate longitude when no explicit longitude is supplied.",
+  },
+  {
+    id: "segments-and-refinements",
+    title: "Segments & Refinements",
+    description:
+      "Segments provide optional longitude-based local interpretation. Day phases divide the local Umi‑Day into 24 parts; refinement describes position within a segment. Neither changes the universal Umi‑Time value.",
+    code: `import { UmiTime } from "umi-time";
+
+const umi = new UmiTime(
+  new Date("2026-09-25T02:51:00Z"),
+  { value: 35.14, uncertainty: 0 },
+  { value: -120.64, uncertainty: 0 }
+);
+
+console.log(umi.segmentIndex(24));      // zero-based index
+console.log(umi.segmentRefinement(24)); // offset from segment start, in degrees`,
+    note:
+      "The library calculates these helpers using the full-precision umi value, including its fractional component, together with longitude. Its refinement is an angular offset in degrees, numerically equivalent to umi along the 360-part day.",
+    reference: { href: "/sdk/api/#concept-segments", label: "Day segments reference" },
+  },
+  {
+    id: "solar-geometry",
+    title: "Solar Geometry",
+    description:
+      "UmiTime provides optional solar-context calculations derived from the date and geographic location. These include solar declination, the equation of time, solar position, sunrise, and sunset. Solar context does not change the underlying universal Umi‑Time value.",
+    code: `import { UmiTime } from "umi-time";
+
+const umi = new UmiTime(
+  new Date("2026-09-25T02:51:00Z"),
+  { value: 35.14, uncertainty: 0 },
+  { value: -120.64, uncertainty: 0 }
+);
+
+console.log(umi.solarDeclination); // degrees
+console.log(umi.equationOfTime);   // minutes
+console.log(umi.solarPosition);    // altitude and azimuth in degrees
+console.log(umi.sunrise);          // universal Umi-Time, in umi
+console.log(umi.sunset);           // universal Umi-Time, in umi`,
+    note:
+      "Solar position, sunrise, and sunset require latitude and longitude with zero uncertainty.",
+    reference: { href: "/sdk/api/#umitime-class", label: "UmiTime solar properties reference" },
+  },
+  {
+    id: "live-display",
+    title: "Live Umi‑Time Display",
+    description:
+      "Run this JavaScript module in a browser with a bundler or import map that resolves the umi-time package. It uses browser DOM and timer APIs to update the universal value each second.",
+    code: `import { UmiTime, UMI_EXTENDED } from "umi-time";
+
+let display = document.getElementById("umi-example-time");
+if (!display) {
+  display = document.createElement("output");
+  display.id = "umi-example-time";
+  document.body.append(display);
+}
+
+const timerKey = Symbol.for("umi-time.example.live-display");
+clearInterval(window[timerKey]);
+
+function updateDisplay() {
+  display.textContent = new UmiTime(new Date()).format(UMI_EXTENDED);
+}
+
+updateDisplay();
+window[timerKey] = setInterval(updateDisplay, 1000);`,
+    note:
+      "Add an output element with id=\"umi-example-time\" where the display should appear, or let the example append one. Reinitializing the example replaces its previous timer.",
+  },
+];
+---
+
+<Base title="JavaScript API Examples">
+  <main class="landing api-examples umi-region umi-pad">
+    <header class="introduction">
+      <h1>JavaScript API Examples</h1>
+      <p class="lead">Practical examples using the Umi‑Time JavaScript library.</p>
+      <p>
+        Learn how to create and manipulate Umi‑Time values, format and parse
+        representations, derive longitude-based local interpretation, and access
+        optional solar context.
+      </p>
+      <p>
+        Each example demonstrates a specific capability of the JavaScript
+        library and can be copied independently.
+      </p>
+    </header>
+
+    <nav class="example-nav" aria-labelledby="on-this-page">
+      <h2 id="on-this-page">On this page</h2>
+      <ol>
+        {examples.map((example) => (
+          <li><a href={`#${example.id}`}>{example.title}</a></li>
+        ))}
+      </ol>
+    </nav>
+
+    {examples.map((example, index) => (
+      <section class="api-example" id={example.id} aria-labelledby={`${example.id}-title`}>
+        <h2 id={`${example.id}-title`}>{index + 1}. {example.title}</h2>
+        <p>{example.description}</p>
+        <ExampleCodePanel code={example.code} title={example.title} output={example.output} />
+        {example.note && <p class="example-note">{example.note}</p>}
+        {example.reference && (
+          <p class="reference-link"><a href={example.reference.href}>{example.reference.label} →</a></p>
+        )}
+      </section>
+    ))}
+    <noscript><p>Enable JavaScript to use the copy buttons, or select and copy each example manually.</p></noscript>
+  </main>
+</Base>

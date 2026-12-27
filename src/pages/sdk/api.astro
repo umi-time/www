@@ -1,7 +1,7 @@
 ---
-import Base from "../layouts/Base.astro";
+import Base from "../../layouts/Base.astro";
 import { Code } from "astro:components";
-import { fingerprint } from "../scripts/utils/fingerprint.js";
+import { fingerprint } from "../../scripts/utils/fingerprint.js";
 ---
 
 <Base>
@@ -681,11 +681,10 @@ U082:041S5/24+03`}
 
           <p>
             The Umi‑Time library provides a small set of standalone functions
-            for computing solar‑related quantities. These helpers operate on UTC
-            timestamps and geographic coordinates, and are used internally by
-            the
-            <code>UmiTime</code> class’s solar‑geometry getters. They may also be
-            used directly in applications that need lower‑level access to solar calculations.
+            for computing solar‑related quantities. These helpers use inputs
+            such as UTC dates, geographic coordinates, and solar angles. They
+            are used internally by the <code>UmiTime</code> class’s
+            solar‑geometry getters and can also be used directly in applications.
           </p>
 
           <h3>Angle Conversion</h3>
@@ -729,16 +728,16 @@ U082:041S5/24+03`}
           <h3>Solar Altitude</h3>
 
           <p>
-            Computes the Sun’s altitude angle for a given UTC moment and
-            observer location. Altitude is measured in degrees above the
-            horizon.
+            Computes the Sun’s geometric altitude relative to the horizon, in
+            degrees, from latitude, solar declination, and hour angle, all in
+            degrees. No atmospheric refraction correction is applied.
           </p>
 
           <Code
             code={`solarAltitude(
-  utc: Date,
   latitude: number,
-  longitude: number,
+  declination: number,
+  hourAngleDeg: number,
 ): number`}
             lang="ts"
             theme="dracula"
@@ -747,16 +746,16 @@ U082:041S5/24+03`}
           <h3>Hour Angle</h3>
 
           <p>
-            Computes the solar hour angle for a given UTC moment and observer
-            location. The hour angle describes the Sun’s position relative to
-            local solar noon.
+            Computes the solar hour angle in degrees from universal Umi‑Time
+            (<code>utUmi</code>), longitude in degrees (east positive), and the
+            equation of time in minutes. The returned angle is not normalized.
           </p>
 
           <Code
             code={`getHourAngle(
-  utc: Date,
+  utUmi: number,
   longitude: number,
-  equationOfTime: number,
+  eotMinutes: number,
 ): number`}
             lang="ts"
             theme="dracula"

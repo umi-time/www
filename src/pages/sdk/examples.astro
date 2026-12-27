@@ -1,0 +1,98 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../styles/landing.css";
+---
+
+<Base title="Examples">
+  <main class="landing umi-region umi-pad">
+    <header class="introduction">
+      <h1>Build with Examples</h1>
+      <p class="lead">Practical code for integrating Umi‑Time into your applications.</p>
+      <p>
+        Explore working examples that demonstrate how to use the Umi‑Time
+        JavaScript library and reusable web components. Learn how to work with
+        universal time values, longitude-based local interpretation, and
+        optional solar context.
+      </p>
+    </header>
+
+    <section class="landing-section" aria-labelledby="explore-title">
+      <h2 id="explore-title">Explore the examples</h2>
+      <ul class="card-grid examples-grid">
+        <li>
+          <a class="resource-card" href="/sdk/examples/api/" aria-labelledby="api-example-title">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <text x="12" y="16" text-anchor="middle" fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="9" font-weight="700">JS</text>
+            </svg>
+            <h3 id="api-example-title">JavaScript API Examples</h3>
+            <p>Learn how to create, convert, format, and interpret Umi‑Time values using the JavaScript library.</p>
+            <ul class="example-topics">
+              <li>Creating and reading <code>UmiTime</code> values</li>
+              <li>Converting UTC to Umi‑Time</li>
+              <li>Parsing and formatting values</li>
+              <li>Longitude-based local segments</li>
+            </ul>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="resource-card" href="/sdk/examples/solar/" aria-labelledby="solar-example-title">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"></path>
+            </svg>
+            <h3 id="solar-example-title">Solar Geometry Examples</h3>
+            <p>Explore calculations that provide optional solar context, including solar position, sunrise, and sunset.</p>
+            <ul class="example-topics">
+              <li>Solar position and altitude</li>
+              <li>Sunrise and sunset calculations</li>
+              <li>Solar declination and hour angle</li>
+              <li>UTC conversion and angle helpers</li>
+            </ul>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="resource-card" href="/sdk/examples/clock/" aria-labelledby="clock-example-title">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+            <h3 id="clock-example-title">Clock Integration Examples</h3>
+            <p>Learn how to integrate the <code>&lt;umi-clock&gt;</code> web component into an application.</p>
+            <ul class="example-topics">
+              <li>Embedding a Umi‑Time clock</li>
+              <li>Configuring location and size</li>
+              <li>Binding attributes in a framework</li>
+              <li>Updating location programmatically</li>
+            </ul>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .landing .card-grid.examples-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .example-topics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.2rem 1rem;
+    margin: 0.85rem 0 0;
+    padding-left: 1.2rem;
+    color: #526579;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 600px) {
+    .example-topics {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,165 @@
+---
+import Base from "../../../layouts/Base.astro";
+import ExampleCodePanel from "../../../components/ExampleCodePanel.astro";
+import "../../../styles/landing.css";
+import "../../../styles/example-page.css";
+
+const examples = [
+  {
+    id: "solar-geometry-umitime",
+    title: "Solar Geometry via UmiTime",
+    description:
+      "UmiTime provides solar declination and equation of time for an instant, plus solar position and sunrise and sunset for that instant and location.",
+    code: `import { UmiTime } from "umi-time";
+
+const umi = new UmiTime(
+  new Date("2026-09-25T18:51:01Z"),
+  { value: 35.14, uncertainty: 0 },
+  { value: -120.64, uncertainty: 0 }
+);
+
+console.log(umi.solarDeclination); // degrees
+console.log(umi.equationOfTime);   // minutes
+console.log(umi.solarPosition);    // altitude and azimuth in degrees
+console.log(umi.sunrise);          // universal Umi-Time in umi
+console.log(umi.sunset);           // universal Umi-Time in umi`,
+    note:
+      "Solar position, sunrise, and sunset require latitude and longitude with zero uncertainty; otherwise the library throws UmiTimeError. Sunrise and sunset can be NaN when the event does not occur, such as during polar day or night.",
+    reference: { href: "/sdk/api/#umitime-class", label: "UmiTime solar properties reference" },
+  },
+  {
+    id: "solar-altitude",
+    title: "Solar Altitude",
+    description:
+      "The standalone solarAltitude helper takes latitude, solar declination, and hour angle in degrees. It returns geometric altitude in degrees relative to the horizon, without an atmospheric refraction correction.",
+    code: `import { UmiTime, utUmiFromDate, getHourAngle, solarAltitude } from "umi-time";
+
+const utc = new Date("2026-09-25T18:51:01Z");
+const latitude = 35.14;
+const longitude = -120.64;
+const umi = new UmiTime(utc);
+const hourAngle = getHourAngle(
+  utUmiFromDate(utc), longitude, umi.equationOfTime
+);
+const altitude = solarAltitude(latitude, umi.solarDeclination, hourAngle);
+
+console.log(altitude, "degrees");`,
+    reference: { href: "/sdk/api/#solar-geometry", label: "Solar Geometry API Reference" },
+  },
+  {
+    id: "solar-hour-angle",
+    title: "Solar Hour Angle",
+    description:
+      "The hour angle measures solar time relative to physical solar noon. getHourAngle combines universal umi, east-positive longitude in degrees, and the equation of time in minutes, returning degrees.",
+    code: `import { UmiTime, utUmiFromDate, getHourAngle } from "umi-time";
+
+const utc = new Date("2026-09-25T18:51:01Z");
+const longitude = -120.64;
+const umi = new UmiTime(utc);
+const hourAngle = getHourAngle(
+  utUmiFromDate(utc), longitude, umi.equationOfTime
+);
+
+console.log(hourAngle, "degrees");`,
+    note:
+      "Zero corresponds to 12:00 in the unwrapped true solar time used by the helper. Angles are negative before and positive after that reference, but are not normalized; their sign alone does not always identify east or west across day boundaries.",
+  },
+  {
+    id: "ut-umi-from-date",
+    title: "UT Umi From Date",
+    description:
+      "utUmiFromDate is a Layer 1 UTC conversion, not a solar-geometry calculation. It supplies the universal umi position used alongside solar-context calculations and does not depend on location.",
+    code: `import { utUmiFromDate } from "umi-time";
+
+const utc = new Date("2026-09-25T02:51:01.500Z");
+const universalUmi = utUmiFromDate(utc);
+
+console.log(universalUmi.toFixed(6), "umi");`,
+    output: "42.754167 umi",
+    note:
+      "The result includes a fractional umi derived from UTC seconds. In the current published library, milliseconds are not included.",
+  },
+  {
+    id: "angle-conversion",
+    title: "Angle Conversion",
+    description:
+      "These general mathematical helpers convert between radians and degrees for calculations such as solar geometry.",
+    code: `import { toDeg, toRad } from "umi-time";
+
+console.log(toDeg(Math.PI), "degrees");
+console.log(toRad(180), "radians");`,
+    output: `180 degrees
+3.141592653589793 radians`,
+  },
+  {
+    id: "combined-solar-geometry",
+    title: "Combined Solar Geometry Example",
+    description:
+      "Combine UmiTime properties with the standalone helpers to calculate solar position and compare their altitude results.",
+    code: `import { UmiTime, utUmiFromDate, getHourAngle, solarAltitude } from "umi-time";
+
+const utc = new Date("2026-09-25T18:51:01Z");
+const latitude = 35.14;
+const longitude = -120.64;
+const umi = new UmiTime(
+  utc,
+  { value: latitude, uncertainty: 0 },
+  { value: longitude, uncertainty: 0 }
+);
+
+const universalUmi = utUmiFromDate(utc);
+const hourAngle = getHourAngle(universalUmi, longitude, umi.equationOfTime);
+const altitude = solarAltitude(latitude, umi.solarDeclination, hourAngle);
+const position = umi.solarPosition;
+
+console.log({
+  universalUmi,
+  hourAngleDegrees: hourAngle,
+  positionDegrees: position,
+  altitudeFromHelperDegrees: altitude
+});`,
+    note:
+      "The solarPosition altitude uses the same standalone altitude calculation with the same inputs.",
+  },
+];
+---
+
+<Base title="Solar Geometry Examples">
+  <main class="landing api-examples umi-region umi-pad">
+    <header class="introduction">
+      <h1>Solar Geometry Examples</h1>
+      <p class="lead">Practical calculations for understanding solar context.</p>
+      <p>
+        Explore examples that calculate the Sun's position and related solar
+        phenomena using the Umi‑Time JavaScript library.
+      </p>
+      <p>
+        These calculations provide optional Layer 3 solar context based on UTC and
+        geographic location. They do not change the universal Umi‑Time value or
+        its longitude-based local interpretation.
+      </p>
+    </header>
+
+    <nav class="example-nav" aria-labelledby="on-this-page">
+      <h2 id="on-this-page">On this page</h2>
+      <ol>
+        {examples.map((example) => (
+          <li><a href={`#${example.id}`}>{example.title}</a></li>
+        ))}
+      </ol>
+    </nav>
+
+    {examples.map((example, index) => (
+      <section class="api-example" id={example.id} aria-labelledby={`${example.id}-title`}>
+        <h2 id={`${example.id}-title`}>{index + 1}. {example.title}</h2>
+        <p>{example.description}</p>
+        <ExampleCodePanel code={example.code} title={example.title} output={example.output} />
+        {example.note && <p class="example-note">{example.note}</p>}
+        {example.reference && (
+          <p class="reference-link"><a href={example.reference.href}>{example.reference.label} →</a></p>
+        )}
+      </section>
+    ))}
+    <noscript><p>Enable JavaScript to use the copy buttons, or select and copy each example manually.</p></noscript>
+  </main>
+</Base>

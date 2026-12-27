@@ -1,0 +1,282 @@
+---
+import Base from "../../layouts/Base.astro";
+import { Code } from "astro:components";
+import "../../styles/landing.css";
+
+const example = `import { UmiTime, UMI_EXTENDED } from "umi-time";
+
+const now = new UmiTime(new Date());
+const newYork = now.withLongitude(-74.01);
+console.log(now.format(UMI_EXTENDED));     // Universal Umi-Time
+console.log(newYork.format(UMI_EXTENDED)); // Same universal value
+console.log(newYork.segmentIndex(24));     // Local day phase`;
+---
+
+<Base title="SDK">
+  <main class="landing umi-region umi-pad">
+    <header class="introduction">
+      <h1>Build with Umi‑Time</h1>
+      <p class="lead">Bring universal time and local context into your applications.</p>
+      <p>
+        Umi‑Time provides JavaScript tools and reusable web components for
+        working with universal time, longitude-based local interpretation, and
+        solar context. Explore the libraries, documentation, and examples to
+        get started.
+      </p>
+    </header>
+
+    <section class="landing-section" aria-labelledby="quick-look-title">
+      <h2 id="quick-look-title">A quick look at Umi‑Time</h2>
+      <div class="code-panel">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button type="button" id="copy-example" disabled>Copy code</button>
+        </div>
+        <div class="code-example" id="sdk-example">
+          <Code code={example} lang="js" theme="github-light" />
+        </div>
+        <div class="example-output" aria-labelledby="output-title">
+          <p id="output-title">Output (live)</p>
+          <dl>
+            <div>
+              <dt>Universal value</dt>
+              <dd id="output-universal">—</dd>
+            </div>
+            <div>
+              <dt>With New York longitude (same value)</dt>
+              <dd id="output-local-universal">—</dd>
+            </div>
+            <div>
+              <dt>New York day phase</dt>
+              <dd id="output-phase">—</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+      <p class="copy-status" id="copy-status" role="status"></p>
+      <noscript><p>Enable JavaScript to see the live output and use the copy button.</p></noscript>
+    </section>
+
+    <section class="landing-section" aria-labelledby="approach-title">
+      <h2 id="approach-title">Choose your approach</h2>
+      <ul class="card-grid card-grid-two">
+        <li>
+          <a class="resource-card" href="/sdk/api/">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <text x="12" y="16" text-anchor="middle" fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="9" font-weight="700">JS</text>
+            </svg>
+            <h3>JavaScript Library</h3>
+            <p>Work directly with Umi‑Time values, conversions, and calculations using the JavaScript API.</p>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="resource-card" href="https://www.npmjs.com/package/@umi-time/widgets" target="_blank" rel="noopener noreferrer">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"></path>
+            </svg>
+            <h3>Web Components</h3>
+            <p>Add reusable Umi‑Time interface elements to web applications using the published web components.</p>
+            <span class="visually-hidden">(opens in a new tab)</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="landing-section" aria-labelledby="explore-title">
+      <h2 id="explore-title">Explore the SDK</h2>
+      <ul class="card-grid card-grid-two">
+        <li>
+          <a class="resource-card" href="/sdk/getting-started/">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m10 8 6 4-6 4V8Z"></path>
+            </svg>
+            <h3>Getting Started</h3>
+            <p>Set up Umi‑Time and build your first integration.</p>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="resource-card" href="/sdk/api/">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 5a2 2 0 0 1 2-2h13v17H6a2 2 0 0 1-2-2V5ZM4 17a2 2 0 0 1 2-2h13M8 7h7M8 10h7"></path>
+            </svg>
+            <h3>API Reference</h3>
+            <p>Explore the JavaScript API and available functionality.</p>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="resource-card" href="/sdk/examples/">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <path d="m7 9 3 3-3 3M12 15h5"></path>
+            </svg>
+            <h3>Examples</h3>
+            <p>Learn from practical code examples and integration patterns.</p>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+</Base>
+
+<script>
+  import { UmiTime, UMI_EXTENDED } from "umi-time";
+
+  const button = document.querySelector<HTMLButtonElement>("#copy-example");
+  const code = document.querySelector<HTMLElement>("#sdk-example code");
+  const status = document.querySelector<HTMLElement>("#copy-status");
+  const universalOutput = document.getElementById("output-universal");
+  const localOutput = document.getElementById("output-local-universal");
+  const phaseOutput = document.getElementById("output-phase");
+
+  if (!button || !code || !status || !universalOutput || !localOutput || !phaseOutput) {
+    throw new Error("The SDK code example is incomplete.");
+  }
+
+  const outputs = { universal: universalOutput, local: localOutput, phase: phaseOutput };
+
+  function updateOutput() {
+    const now = new UmiTime(new Date());
+    const newYork = now.withLongitude(-74.01);
+    outputs.universal.textContent = now.format(UMI_EXTENDED);
+    outputs.local.textContent = newYork.format(UMI_EXTENDED);
+    outputs.phase.textContent = String(newYork.segmentIndex(24));
+  }
+
+  updateOutput();
+  setInterval(updateOutput, 1000);
+
+  if (navigator.clipboard?.writeText) {
+    button.disabled = false;
+    button.addEventListener("click", async () => {
+      const text = code.textContent;
+      if (text === null) {
+        status.textContent = "Could not read the example. Select and copy the code manually.";
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = "Copied to clipboard.";
+      } catch (error) {
+        console.error("Could not copy the SDK example:", error);
+        status.textContent = "Could not copy. Select and copy the code manually.";
+      }
+    });
+  } else {
+    status.textContent = "Copy is unavailable. Select and copy the code manually.";
+  }
+</script>
+
+<style>
+  .code-panel {
+    margin-top: 1.25rem;
+    overflow: hidden;
+    border: 1px solid #dfe5eb;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid #dfe5eb;
+    background: #f5f8fa;
+    color: #526579;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .code-header button {
+    padding: 0.35rem 0.7rem;
+    border: 1px solid #b9c9d5;
+    border-radius: 6px;
+    background: #fff;
+    color: #285d83;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .code-header button:hover:not(:disabled) {
+    background: #edf4f9;
+  }
+
+  .code-header button:focus-visible {
+    outline: 2px solid #356f99;
+    outline-offset: 3px;
+  }
+
+  .code-header button:disabled {
+    color: #687581;
+    cursor: not-allowed;
+  }
+
+  .code-example :global(pre) {
+    margin: 0;
+    padding: 1.25rem;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .example-output {
+    padding: 0.9rem 1.25rem 1.1rem;
+    border-top: 1px solid #dfe5eb;
+    background: #f8fafc;
+    color: #526579;
+    font-size: 0.85rem;
+  }
+
+  .example-output p {
+    margin: 0 0 0.5rem;
+    font-weight: 600;
+  }
+
+  .example-output dl {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+  }
+
+  .example-output dl div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.75rem;
+  }
+
+  .example-output dd {
+    margin: 0;
+    color: #354d60;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .copy-status {
+    margin: 0;
+    color: #526579;
+    font-size: 0.85rem;
+  }
+
+  .copy-status:not(:empty) {
+    margin-top: 0.4rem;
+  }
+</style>

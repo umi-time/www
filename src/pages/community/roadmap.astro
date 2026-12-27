@@ -1,0 +1,322 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../styles/landing.css";
+---
+
+<Base title="Roadmap">
+  <main class="landing roadmap umi-region umi-pad">
+    <header class="introduction">
+      <h1>The Road Ahead</h1>
+      <p class="lead">Growing an open ecosystem around Umi‑Time.</p>
+      <p>
+        Umi‑Time's specification and reference implementation provide the
+        foundation. The next challenge is building a broader ecosystem of tools,
+        libraries, educational resources, and independent implementations.
+      </p>
+      <p class="roadmap-note">
+        These goals are directional, not commitments or fixed deadlines. The
+        roadmap will evolve as new ideas and contributors emerge.
+      </p>
+    </header>
+
+    <section class="landing-section phase" aria-labelledby="near-title">
+      <h2 id="near-title">Near Term</h2>
+      <p class="phase-intro">
+        The foundation is in place. The next phase focuses on expanding the
+        ecosystem and making it easier for others to participate.
+      </p>
+      <ul class="card-grid card-grid-two">
+        <li class="goal-card">
+          <h3>Additional Implementations</h3>
+          <p class="language-label">Possible language ports</p>
+          <ul
+            class="language-list"
+            aria-label="Possible programming language ports"
+          >
+            <li>Python</li>
+            <li>Rust</li>
+            <li>Go</li>
+            <li>Java</li>
+            <li>C#</li>
+            <li>C/C++</li>
+            <li>Swift</li>
+            <li>Kotlin</li>
+            <li>PHP</li>
+            <li>Ruby</li>
+          </ul>
+          <ul class="goal-list">
+            <li>Additional community-maintained language ports.</li>
+            <li>Shared conformance and compatibility testing.</li>
+          </ul>
+        </li>
+        <li class="goal-card">
+          <h3>Developer Tooling</h3>
+          <ul class="goal-list">
+            <li>Additional formatting and parsing utilities.</li>
+            <li>Framework integrations and examples.</li>
+            <li>Continued development and expansion of reusable web components and widgets.</li>
+            <li>Reference applications demonstrating real-world usage.</li>
+          </ul>
+        </li>
+        <li class="goal-card">
+          <h3>Documentation &amp; Education</h3>
+          <ul class="goal-list">
+            <li>Expanded tutorials and learning materials.</li>
+            <li>Additional technical examples.</li>
+            <li>
+              Visual explanations of the layered architecture and core concepts.
+            </li>
+            <li>
+              Educational materials explaining universal time, local
+              interpretation, and solar context.
+            </li>
+            <li>Translation and accessibility improvements.</li>
+          </ul>
+        </li>
+        <li class="goal-card">
+          <h3>Community</h3>
+          <ul class="goal-list">
+            <li>Welcoming new contributors.</li>
+            <li>Independent review of the specification.</li>
+            <li>Community discussion and feedback.</li>
+            <li>Solving real-world scheduling and time management problems.</li>
+            <li>Overcoming adoption and integration challenges.</li>
+            <li>Third-party experiments built on Umi‑Time.</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section class="landing-section phase" aria-labelledby="mid-title">
+      <h2 id="mid-title">Mid Term</h2>
+      <p class="phase-intro">
+        The goal of this phase is to establish Umi‑Time as a mature open
+        ecosystem supported by multiple implementations and independent
+        contributors.
+      </p>
+      <ul class="card-grid card-grid-two">
+        <li class="goal-card">
+          <h3>Multi-Language Ecosystem</h3>
+          <ul class="goal-list">
+            <li>
+              Mature implementations across multiple programming languages.
+            </li>
+            <li>Shared test suites and interoperability validation.</li>
+            <li>Implementation guides and conformance resources.</li>
+          </ul>
+        </li>
+        <li class="goal-card">
+          <h3>Applications &amp; Integrations</h3>
+          <ul class="goal-list">
+            <li>Desktop widgets and companion applications.</li>
+            <li>Browser extensions.</li>
+            <li>Smartwatch and wearable interfaces.</li>
+            <li>Scheduling and collaboration tools.</li>
+            <li>Mapping and visualization applications.</li>
+            <li>Digital-first local interpretation interfaces.</li>
+          </ul>
+        </li>
+        <li class="goal-card">
+          <h3>Educational Resources</h3>
+          <ul class="goal-list">
+            <li>Independent tutorials and articles.</li>
+            <li>Videos, talks, and presentations.</li>
+            <li>Classroom and educational use cases.</li>
+            <li>Community-created learning materials.</li>
+          </ul>
+        </li>
+        <li class="goal-card">
+          <h3>Standard Maturity</h3>
+          <ul class="goal-list">
+            <li>Stable long-term specification releases.</li>
+            <li>Independent implementations validating the standard.</li>
+            <li>Archival publication and citation support.</li>
+            <li>Long-term maintenance and governance processes.</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section class="landing-section phase" aria-labelledby="long-title">
+      <h2 id="long-title">Long Term</h2>
+      <p class="phase-intro">
+        Long-term efforts focus on broader availability, independent
+        implementations, and the continued development and preservation of the
+        standard.
+      </p>
+      <ul class="card-grid">
+        <li class="goal-card">
+          <h3>Broad Availability</h3>
+          <ul class="goal-list">
+            <li>Support across many platforms and programming environments.</li>
+            <li>Multiple mature, independently maintained implementations.</li>
+            <li>Integration into a wide range of software and devices.</li>
+          </ul>
+        </li>
+        <li class="goal-card">
+          <h3>Community Sustainability</h3>
+          <ul class="goal-list">
+            <li>
+              Project stewardship extending beyond any single contributor.
+            </li>
+            <li>Independent maintainers and implementers.</li>
+            <li>Long-term preservation of the specification.</li>
+          </ul>
+        </li>
+        <li class="goal-card">
+          <h3>Recognition &amp; Adoption</h3>
+          <ul class="goal-list">
+            <li>Growing awareness of Umi‑Time as an open standard.</li>
+            <li>Routine use in communities that coordinate globally.</li>
+            <li>Independent educational and research references.</li>
+            <li>Continued exploration of universal time representation.</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section class="landing-section closing-panel" aria-labelledby="help-title">
+      <h2 id="help-title">Help shape what's next</h2>
+      <p>
+        Umi‑Time's future depends on people exploring its ideas, building
+        implementations, improving documentation, and finding useful
+        applications.
+      </p>
+      <p>
+        Contributions don't have to involve changing the specification.
+        Examples, educational materials, integrations, visualizations, and
+        constructive discussion all help strengthen the ecosystem.
+      </p>
+      <p class="closing-links">
+        <a href="/community/contributing/">Contributing</a>
+        <a
+          href="https://github.com/umi-time/spec/discussions"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Umi‑Time Discussions
+          <span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </p>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .roadmap .introduction .roadmap-note {
+    margin-top: 1.25rem;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid #9fb8ca;
+    background: #f5f8fa;
+    color: #526579;
+    font-size: 0.95rem;
+  }
+
+  .phase + .phase {
+    padding-top: 2rem;
+    border-top: 1px solid #e0e5e9;
+  }
+
+  .phase-intro {
+    max-width: 680px;
+    margin: 0.75rem 0 0;
+    color: #555;
+  }
+
+  .goal-card {
+    padding: 1.35rem;
+    border: 1px solid #e0e5e9;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .goal-card h3 {
+    margin: 0;
+    color: #1d405c;
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  .goal-card .goal-list {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0.85rem 0 0;
+    padding-left: 1.2rem;
+    color: #526579;
+    font-size: 0.95rem;
+  }
+
+  .goal-list li::marker {
+    color: #729bb8;
+  }
+
+  .language-label {
+    margin: 0.85rem 0 0.5rem;
+    color: #526579;
+    font-size: 0.9rem;
+  }
+
+  .language-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .language-list li {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid #dfe5eb;
+    border-radius: 999px;
+    background: #f5f8fa;
+    color: #1d405c;
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  .closing-panel {
+    padding: 1.5rem;
+    border: 1px solid #dfe5eb;
+    border-radius: 10px;
+    background: #f5f8fa;
+  }
+
+  .closing-panel p {
+    margin: 0.75rem 0 0;
+    color: #526579;
+  }
+
+  .closing-panel .closing-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .closing-links a {
+    color: #285d83;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .closing-links a:hover {
+    color: #1d405c;
+  }
+
+  .closing-links a:focus-visible {
+    outline: 2px solid #356f99;
+    outline-offset: 3px;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

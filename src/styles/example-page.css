@@ -1,0 +1,51 @@
+.api-examples .example-nav {
+  margin-top: 3.5rem;
+}
+
+.api-examples .example-nav ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 1.5rem;
+  margin: 1rem 0 0;
+  padding-left: 1.5rem;
+}
+
+.api-examples .api-example {
+  margin-top: 3rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.api-examples .api-example > p {
+  max-width: 680px;
+  margin: 0.75rem 0 0;
+  color: #555;
+}
+
+.api-examples a {
+  color: #285d83;
+  text-underline-offset: 0.15em;
+}
+
+.api-examples a:hover {
+  color: #1d405c;
+}
+
+.api-examples a:focus-visible {
+  outline: 2px solid #356f99;
+  outline-offset: 3px;
+}
+
+.api-examples .api-example > .example-note,
+.api-examples .api-example > .reference-link {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 700px) {
+  .api-examples .example-nav {
+    margin-top: 2.75rem;
+  }
+
+  .api-examples .example-nav ol {
+    grid-template-columns: 1fr;
+  }
+}

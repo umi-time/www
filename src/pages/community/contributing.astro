@@ -1,0 +1,371 @@
+---
+import Base from "../../layouts/Base.astro";
+import { Code } from "astro:components";
+import "../../styles/landing.css";
+
+const websiteSetup = `git clone https://github.com/umi-time/www.git
+cd www
+git submodule update --init --recursive
+npm ci
+npm run build
+npm run dev`;
+---
+
+<Base title="Contributing">
+  <main class="landing contributing umi-region umi-pad">
+    <header class="introduction">
+      <h1>Contributing to Umi‑Time</h1>
+      <p class="lead">
+        Umi‑Time is an open-source project exploring a different approach to
+        timekeeping. Contributions are welcome from anyone interested in
+        improving its specification, implementations, documentation, or accessibility.
+      </p>
+      <p>
+        You don't need to be a software developer to participate. Thoughtful
+        questions, constructive feedback, clearer explanations, and proposals
+        for improving the underlying specification are all valuable contributions.
+      </p>
+    </header>
+
+    <span id="github-new-tab" class="visually-hidden">opens in a new tab</span>
+
+    <section class="landing-section" aria-labelledby="ways-title">
+      <h2 id="ways-title">How you can contribute</h2>
+      <dl class="contribution-categories">
+        <div>
+          <dt>Specification</dt>
+          <dd>Propose clarifications, corrections, refinements, or extensions to the Umi‑Time specification.</dd>
+        </div>
+        <div>
+          <dt>Documentation</dt>
+          <dd>Improve explanations, examples, tutorials, translations, and accessibility.</dd>
+        </div>
+        <div>
+          <dt>Website &amp; Design</dt>
+          <dd>Improve usability, responsive layouts, visualizations, and interactive demonstrations.</dd>
+        </div>
+        <div>
+          <dt>Libraries &amp; Components</dt>
+          <dd>Contribute to the JavaScript library, reusable web components, tests, and integrations.</dd>
+        </div>
+        <div>
+          <dt>Testing &amp; Feedback</dt>
+          <dd>Report bugs, identify confusing behavior, and suggest improvements.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="landing-section" aria-labelledby="start-title">
+      <h2 id="start-title">Where to start</h2>
+      <div class="info-panel">
+        <h3>Discussions</h3>
+        <p><strong>Have a question or a broader idea?</strong></p>
+        <p>
+          General discussions about Umi‑Time, its concepts, and its future
+          direction are centralized in the spec repository. Use Discussions to
+          explore ideas and conceptual proposals before turning them into
+          specific changes.
+        </p>
+        <p>
+          <a href="https://github.com/umi-time/spec/discussions" target="_blank" rel="noopener noreferrer" aria-describedby="github-new-tab">Open Umi‑Time Discussions</a>
+        </p>
+      </div>
+
+      <div class="info-panel">
+        <h3>Issues</h3>
+        <p><strong>Found a bug or have a specific improvement to suggest?</strong></p>
+        <p>
+          Each repository has its own Issues tracker. Open an issue in the
+          repository most closely related to the affected functionality or documentation.
+        </p>
+        <ul>
+          <li><a href="https://github.com/umi-time/www/issues" target="_blank" rel="noopener noreferrer" aria-describedby="github-new-tab">www issues</a> — website, documentation pages, and demos.</li>
+          <li><a href="https://github.com/umi-time/spec/issues" target="_blank" rel="noopener noreferrer" aria-describedby="github-new-tab">spec issues</a> — specification corrections and proposed changes.</li>
+          <li><a href="https://github.com/umi-time/umi-time-js/issues" target="_blank" rel="noopener noreferrer" aria-describedby="github-new-tab">umi-time-js issues</a> — JavaScript library bugs and enhancements.</li>
+          <li><a href="https://github.com/umi-time/umi-widgets/issues" target="_blank" rel="noopener noreferrer" aria-describedby="github-new-tab">umi-widgets issues</a> — web component bugs and enhancements.</li>
+        </ul>
+        <p>
+          For bugs, include reproduction steps, expected and actual behavior,
+          relevant input values or coordinates, and environment details such as
+          the browser, operating system, or Node version when applicable.
+        </p>
+      </div>
+
+      <div class="info-panel">
+        <h3>Pull requests</h3>
+        <p><strong>Ready to propose a concrete change?</strong></p>
+        <p>
+          Submit a focused pull request to the appropriate repository. Review
+          existing issues and discussions, follow that repository's contribution
+          conventions, run applicable builds and tests, update documentation when
+          needed, and reference related issues or discussions.
+        </p>
+      </div>
+    </section>
+
+    <section class="landing-section" aria-labelledby="specification-title">
+      <h2 id="specification-title">Contributing to the specification</h2>
+      <p>
+        The Umi‑Time specification defines the underlying time model and
+        provides the authoritative reference for its implementations.
+      </p>
+      <p>
+        Corrections, clarifications, and proposals for improving or extending the
+        specification are welcome. Changes affecting foundational behavior
+        require careful consideration to preserve consistency across the
+        Umi‑Time ecosystem.
+      </p>
+      <ol>
+        <li>
+          <strong>Corrections and clarifications:</strong> Report typographical errors,
+          ambiguities, inconsistencies, and other specific problems through
+          <a href="https://github.com/umi-time/spec/issues" target="_blank" rel="noopener noreferrer" aria-describedby="github-new-tab">spec issues</a>.
+        </li>
+        <li>
+          <strong>Conceptual proposals:</strong> Begin broader ideas, architectural
+          changes, or proposed extensions in
+          <a href="https://github.com/umi-time/spec/discussions" target="_blank" rel="noopener noreferrer" aria-describedby="github-new-tab">Umi‑Time Discussions</a>.
+        </li>
+        <li>
+          <strong>Proposed revisions:</strong> Open an issue before submitting a
+          pull request. For broader changes, discuss the approach first; then
+          submit a focused pull request referencing the issue and any discussion.
+        </li>
+        <li>
+          <strong>Review:</strong> Proposed changes should be evaluated for
+          conceptual consistency, mathematical correctness, compatibility, and
+          effects on existing implementations. Discussion does not guarantee acceptance.
+        </li>
+      </ol>
+      <p>
+        See the
+        <a href="https://github.com/umi-time/spec/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" aria-describedby="github-new-tab">specification contribution guide</a>
+        for its workflow, style, and licensing requirements.
+      </p>
+    </section>
+
+    <section class="landing-section" aria-labelledby="implementations-title">
+      <h2 id="implementations-title">Contributing to the implementations</h2>
+
+      <div class="subsection">
+        <h3>Website (<code>www</code>)</h3>
+        <p>
+          The Astro website includes public-facing documentation, presentations,
+          and interactive demonstrations. Contributions can improve explanations,
+          accessibility, layouts, responsive design, demos, examples, or tutorials.
+        </p>
+        <h4>Website setup</h4>
+        <p>
+          Install Node.js and npm, then clone the website and initialize its
+          specification submodule. The initial build copies specification assets
+          and MathJax files into the public directory before you start the
+          development server:
+        </p>
+        <div class="code-block" role="region" aria-label="Website setup commands">
+          <Code code={websiteSetup} lang="bash" theme="github-light" />
+        </div>
+        <p>
+          The development server normally runs at <code>http://localhost:4321</code>.
+          Keep demos self-contained, use existing Astro and CSS conventions, and
+          keep client-side scripts scoped to where they are needed. Test demo
+          changes in development and production, including responsive layout and accessibility.
+          See the
+          <a href="https://github.com/umi-time/www/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" aria-describedby="github-new-tab">website contribution guide</a>.
+        </p>
+      </div>
+
+      <div class="subsection">
+        <h3>JavaScript Library (<code>umi-time-js</code>)</h3>
+        <p>
+          This repository contains the core JavaScript/TypeScript implementation.
+          When contributing to the library:
+        </p>
+        <ul>
+          <li>Use TypeScript for core library development.</li>
+          <li>Prefer pure, deterministic functions for calculations where appropriate.</li>
+          <li>Preserve the immutability of the <code>UmiTime</code> engine; transformations should return new instances.</li>
+          <li>Document public APIs, including parameter meanings and units.</li>
+          <li>Add tests for new calculations and behavior, including local interpretation and solar context.</li>
+          <li>Keep calculations, formatting, and parsing consistent with the canonical specification.</li>
+        </ul>
+        <p>
+          Follow the
+          <a href="https://github.com/umi-time/umi-time-js/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" aria-describedby="github-new-tab">library contribution guide</a>
+          for setup, builds, tests, and linting.
+        </p>
+      </div>
+
+      <div class="subsection">
+        <h3>Web Components (<code>umi-widgets</code>)</h3>
+        <p>
+          This repository provides reusable Umi‑Time interface components for
+          web applications. Contributions can improve component functionality,
+          usability, accessibility and keyboard interaction, responsive
+          presentation, documentation, examples, tests, and compatibility.
+        </p>
+        <p>
+          Keep components consistent with the JavaScript library and specification,
+          and use the library for core calculations rather than duplicating them.
+          Follow the
+          <a href="https://github.com/umi-time/umi-widgets/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" aria-describedby="github-new-tab">web components contribution guide</a>
+          for the repository's development workflow.
+        </p>
+      </div>
+    </section>
+
+    <section class="landing-section" aria-labelledby="guidelines-title">
+      <h2 id="guidelines-title">Contribution guidelines</h2>
+
+      <div class="subsection">
+        <h3>Umi‑Time design principles</h3>
+        <ul>
+          <li><strong>Universal first:</strong> The universal Umi‑Time value represents UTC and remains independent of local interpretation.</li>
+          <li><strong>Layer separation:</strong> Universal time, longitude-based local interpretation, and solar context are distinct concerns. Local and solar context must not alter the universal value, and solar context must not alter the longitude-based interpretation.</li>
+          <li><strong>Presentation independence:</strong> Support different representations without treating any one presentation, including analog clocks, as fundamental.</li>
+          <li><strong>Specification consistency:</strong> Keep implementations consistent with the authoritative <a href="/spec/">specification</a>.</li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <h3>Quality and review expectations</h3>
+        <ul>
+          <li>Follow the conventions of the repository being modified and keep changes focused.</li>
+          <li>Run applicable builds, tests, and validation; add tests for new functionality when appropriate.</li>
+          <li>Update documentation when behavior or public APIs change.</li>
+          <li>Explain the purpose of a pull request, reference related issues or discussions, and identify compatibility implications.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="landing-section" aria-labelledby="thanks-title">
+      <h2 id="thanks-title">Thank you</h2>
+      <p>
+        Umi‑Time benefits from different perspectives and kinds of expertise.
+        Whether you're identifying an ambiguity in the specification, improving
+        an explanation, reporting a bug, or contributing code, your participation
+        helps make the project more useful and accessible.
+      </p>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .contributing .landing-section > p {
+    color: #555;
+  }
+
+  .contribution-categories,
+  .info-panel {
+    margin: 1.25rem 0 0;
+    padding: 1.5rem;
+    border: 1px solid #dfe5eb;
+    border-radius: 10px;
+    background: #f5f8fa;
+  }
+
+  .contribution-categories {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+  }
+
+  .contribution-categories dt,
+  .info-panel h3 {
+    margin: 0;
+    color: #1d405c;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .contribution-categories dd {
+    margin: 0.3rem 0 0;
+    color: #526579;
+    font-size: 0.95rem;
+  }
+
+  .info-panel p {
+    margin: 0.75rem 0 0;
+    color: #526579;
+  }
+
+  .contributing ul,
+  .contributing ol {
+    padding-left: 1.4rem;
+  }
+
+  .contributing li + li {
+    margin-top: 0.5rem;
+  }
+
+  .info-panel ul {
+    color: #526579;
+  }
+
+  .contributing li::marker {
+    color: #729bb8;
+  }
+
+  .subsection {
+    margin-top: 1.75rem;
+  }
+
+  .subsection h3 {
+    margin: 0;
+    color: #1d405c;
+    font-size: 1.15rem;
+  }
+
+  .subsection h4 {
+    margin: 1.25rem 0 0;
+    font-size: 1rem;
+  }
+
+  .contributing a {
+    color: #285d83;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .contributing a:hover {
+    color: #1d405c;
+  }
+
+  .contributing a:focus-visible,
+  .code-block:focus-within {
+    outline: 2px solid #356f99;
+    outline-offset: 3px;
+  }
+
+  .code-block {
+    overflow: hidden;
+    border: 1px solid #dfe5eb;
+    border-radius: 10px;
+  }
+
+  .code-block :global(pre) {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 1rem 1.25rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 700px) {
+    .contribution-categories {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

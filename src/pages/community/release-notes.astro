@@ -1,0 +1,474 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../styles/landing.css";
+
+const specificationArchiveV1 = "https://doi.org/10.5281/zenodo.24152726";
+
+const javascriptPackages = [
+  { label: "npm", href: "https://www.npmjs.com/package/umi-time" },
+  { label: "JSR", href: "https://jsr.io/@umi-time/umi-time" },
+];
+
+const widgetPackages = [
+  { label: "npm", href: "https://www.npmjs.com/package/@umi-time/widgets" },
+  { label: "JSR", href: "https://jsr.io/@umi-time/widgets" },
+];
+
+const currentReleases = [
+  {
+    name: "Specification",
+    packages: [],
+    version: "v1.0.0",
+    description: "The authoritative definition of the Umi‑Time standard.",
+    links: [
+      {
+        label: "Zenodo",
+        href: specificationArchiveV1,
+      },
+      {
+        label: "GitHub releases",
+        href: "https://github.com/umi-time/spec/releases",
+      },
+    ],
+  },
+  {
+    name: "JavaScript Library",
+    packages: ["npm: umi-time", "JSR: @umi-time/umi-time"],
+    version: "npm 1.0.1 · JSR 1.0.1",
+    description: "The reference JavaScript implementation of Umi‑Time.",
+    links: [
+      ...javascriptPackages,
+      {
+        label: "GitHub releases",
+        href: "https://github.com/umi-time/umi-time-js/releases",
+      },
+    ],
+  },
+  {
+    name: "Web Components",
+    packages: ["npm and JSR: @umi-time/widgets"],
+    version: "npm 1.0.1 · JSR 1.0.1",
+    description: "Reusable web components and interactive Umi‑Time widgets.",
+    links: [
+      ...widgetPackages,
+      {
+        label: "GitHub releases",
+        href: "https://github.com/umi-time/umi-widgets/releases",
+      },
+    ],
+  },
+];
+
+const releaseGroups = [
+  {
+    id: "specification",
+    title: "Specification Releases",
+    packageLinks: [],
+    entries: [
+      {
+        heading: "v1.0.0",
+        date: "2026-11-12",
+        dateLabel: "November 12, 2026",
+        summary: "The initial canonical and archival specification release.",
+        changes: [
+          "Defines the layered model and the 360-umi representation of the UTC day.",
+          "Specifies canonical formats and longitude-based local interpretation.",
+          "Defines optional solar context, normative terminology, computational rules, and conformance requirements.",
+        ],
+        href: "https://github.com/umi-time/spec/releases/tag/v1.0.0",
+        linkLabel: "Specification v1.0.0 GitHub release",
+        archiveHref: specificationArchiveV1,
+      },
+    ],
+  },
+  {
+    id: "javascript",
+    title: "JavaScript Library Releases",
+    packageLinks: javascriptPackages,
+    entries: [
+      {
+        heading: "v1.0.1",
+        date: "2026-12-04",
+        dateLabel: "December 4, 2026",
+        summary: "A maintenance release of the JavaScript library.",
+        changes: [
+          "Fixes trailing zeros when S and SS format tokens truncate milliseconds.",
+          "Updates development dependencies, including TypeScript and build and test tools.",
+        ],
+        href: "https://github.com/umi-time/umi-time-js/releases/tag/v1.0.1",
+        linkLabel: "JavaScript v1.0.1 GitHub release",
+      },
+      {
+        heading: "v1.0.0",
+        date: "2026-11-01",
+        dateLabel: "November 1, 2026",
+        summary: "The initial stable release of the JavaScript library.",
+        changes: [
+          "Provides UmiTime transformation methods, UTC conversion, parsing, and formatting.",
+          "Includes local interpretation helpers and solar context calculations.",
+          "Provides TypeScript definitions and ESM, CommonJS, and browser builds.",
+        ],
+        href: "https://github.com/umi-time/umi-time-js/releases/tag/v1.0.0.a",
+        linkLabel: "JavaScript v1.0.0 GitHub release",
+      },
+    ],
+  },
+  {
+    id: "widgets",
+    title: "Web Components Releases",
+    packageLinks: widgetPackages,
+    entries: [
+      {
+        heading: "v1.0.1",
+        date: "2026-12-06",
+        dateLabel: "December 6, 2026",
+        summary:
+          "A patch release for component imports and mobile presentation.",
+        changes: [
+          "Fixes bundler tree-shaking and registration of nested elements in modular imports.",
+          "Improves world-map touch interaction and mobile landscape layouts.",
+        ],
+        href: "https://github.com/umi-time/umi-widgets/releases/tag/v1.0.1",
+        linkLabel: "Web Components v1.0.1 GitHub release",
+      },
+      {
+        heading: "v1.0.0",
+        date: "2026-12-04",
+        dateLabel: "December 4, 2026",
+        summary: "The initial GitHub release of @umi-time/widgets.",
+        changes: [
+          "Introduces reusable custom elements for displaying, exploring, and teaching Umi‑Time.",
+          "Provides framework-independent components, modular imports, and TypeScript support.",
+        ],
+        href: "https://github.com/umi-time/umi-widgets/releases/tag/v1.0.0",
+        linkLabel: "Web Components v1.0.0 GitHub release",
+      },
+    ],
+  },
+];
+---
+
+<Base title="Release Notes">
+  <main class="landing release-notes umi-region umi-pad">
+    <header class="introduction">
+      <h1>Release Notes</h1>
+      <p class="lead">Follow the development of the Umi‑Time ecosystem.</p>
+      <p>
+        Umi‑Time consists of a formal specification, a JavaScript reference
+        implementation, and a library of reusable web components. Each is
+        maintained and versioned independently.
+      </p>
+      <p>
+        This page highlights significant releases and provides links to their
+        published packages and release histories.
+      </p>
+    </header>
+
+    <span id="external-new-tab" class="visually-hidden">
+      opens in a new tab
+    </span>
+
+    <section class="landing-section" aria-labelledby="current-title">
+      <h2 id="current-title">Current Releases</h2>
+      <p class="section-note">
+        Release dates below are GitHub publication dates in UTC; registry
+        publication dates can differ.
+      </p>
+      <ul class="card-grid">
+        {currentReleases.map((release) => (
+          <li class="summary-card">
+            <h3>{release.name}</h3>
+            <p class="summary-version">{release.version}</p>
+            {release.packages.length > 0 && (
+              <div class="package-names">
+                {release.packages.map((packageName) => <p>{packageName}</p>)}
+              </div>
+            )}
+            <p>{release.description}</p>
+            <div class="summary-links">
+              {release.links.map((link) => (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${link.label} — ${release.name}`}
+                  aria-describedby="external-new-tab"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {releaseGroups.map((group) => (
+      <section class="landing-section" aria-labelledby={`${group.id}-title`}>
+        <h2 id={`${group.id}-title`}>{group.title}</h2>
+        {group.packageLinks.length > 0 && (
+          <p class="section-note package-links">
+            Published packages:
+            {group.packageLinks.map((link) => (
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${link.label} — ${group.title}`}
+                aria-describedby="external-new-tab"
+              >
+                {link.label}
+              </a>
+            ))}
+          </p>
+        )}
+        <div class="release-list">
+          {group.entries.map((entry) => (
+            <article class="release-entry">
+              <div class="release-heading">
+                <h3>{entry.heading}</h3>
+                <time datetime={entry.date}>{entry.dateLabel} UTC</time>
+              </div>
+              <p>{entry.summary}</p>
+              <ul>
+                {entry.changes.map((change) => (
+                  <li>{change}</li>
+                ))}
+              </ul>
+              <div class="release-links">
+                <a
+                  href={entry.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="external-new-tab"
+                >
+                  {entry.linkLabel}
+                </a>
+                {"archiveHref" in entry && entry.archiveHref && (
+                  <a
+                    href={entry.archiveHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-describedby="external-new-tab"
+                  >
+                    Zenodo {entry.heading} archival snapshot
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <section class="landing-section" aria-labelledby="website-title">
+      <h2 id="website-title">Website Updates</h2>
+      <p>
+        The website is maintained separately from the versioned specification
+        and software packages. Explore its development and history in the
+        <a
+          href="https://github.com/umi-time/www"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-describedby="external-new-tab"
+        >
+          website repository
+        </a>
+        .
+      </p>
+    </section>
+
+    <section class="landing-section" aria-labelledby="versioning-title">
+      <h2 id="versioning-title">Versioning</h2>
+      <p>
+        The specification describes its tagged releases as using semantic
+        versioning. The software packages have independent versions; consult
+        their release notes for specific compatibility information.
+      </p>
+      <p>
+        In semantic versioning, <strong>MAJOR</strong> indicates incompatible
+        changes, <strong>MINOR</strong> adds backward-compatible functionality,
+        and <strong>PATCH</strong> contains backward-compatible fixes.
+      </p>
+    </section>
+
+    <section
+      class="landing-section feedback-panel"
+      aria-labelledby="feedback-title"
+    >
+      <h2 id="feedback-title">Feedback &amp; Contributions</h2>
+      <p>
+        Found a problem, noticed an ambiguity, or have an idea for improving
+        Umi‑Time?
+      </p>
+      <p>
+        Report specific issues in the repository responsible for the affected
+        part of the project. General questions and broader ideas belong in
+        Umi‑Time Discussions.
+      </p>
+      <div class="feedback-links">
+        <a href="/community/">Community</a>
+        <a href="/community/contributing/">Contributing</a>
+        <a
+          href="https://github.com/umi-time/spec/discussions"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-describedby="external-new-tab"
+        >
+          Umi‑Time Discussions
+        </a>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .section-note {
+    margin: 0.75rem 0 0;
+    color: #5b6670;
+    font-size: 0.95rem;
+  }
+
+  .package-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  .summary-card,
+  .release-entry {
+    padding: 1.35rem;
+    border: 1px solid #e0e5e9;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .summary-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .summary-card h3,
+  .release-entry h3 {
+    margin: 0;
+    color: #1d405c;
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  .summary-card p {
+    margin: 0.7rem 0 0;
+    color: #5b6670;
+    font-size: 0.95rem;
+  }
+
+  .summary-card .summary-version {
+    color: #1d405c;
+    font-weight: 600;
+  }
+
+  .summary-card .package-names {
+    margin-top: 0.7rem;
+  }
+
+  .summary-card .package-names p {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: 0.85rem;
+  }
+
+  .summary-links,
+  .feedback-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-top: 1rem;
+  }
+
+  .summary-links {
+    margin-top: auto;
+    padding-top: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .release-list {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .release-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  .release-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+  }
+
+  .release-heading time {
+    color: #5b6670;
+    font-size: 0.9rem;
+  }
+
+  .release-entry p {
+    margin: 0.75rem 0 0;
+    color: #555;
+  }
+
+  .release-entry ul {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0.75rem 0;
+    padding-left: 1.25rem;
+    color: #526579;
+  }
+
+  .release-entry li::marker {
+    color: #729bb8;
+  }
+
+  .release-notes a {
+    color: #285d83;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .release-notes a:hover {
+    color: #1d405c;
+  }
+
+  .release-notes a:focus-visible {
+    outline: 2px solid #356f99;
+    outline-offset: 3px;
+  }
+
+  .feedback-panel {
+    padding: 1.5rem;
+    border: 1px solid #dfe5eb;
+    border-radius: 10px;
+    background: #f5f8fa;
+  }
+
+  .feedback-panel p {
+    margin: 0.75rem 0 0;
+    color: #526579;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

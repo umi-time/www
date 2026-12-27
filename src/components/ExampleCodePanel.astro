@@ -1,0 +1,149 @@
+---
+import { Code } from "astro:components";
+
+interface Props {
+  code: string;
+  title: string;
+  output?: string;
+  lang?: "js" | "html" | "bash";
+}
+
+const { code, title, output, lang = "js" } = Astro.props;
+const languageLabels = { js: "JavaScript", html: "HTML", bash: "Shell" };
+---
+
+<div class="example-code-block">
+  <div class="code-panel">
+    <div class="code-header">
+      <span>{languageLabels[lang]}</span>
+      <button type="button" aria-label={`Copy code for ${title}`} disabled>Copy code</button>
+    </div>
+    <div class="code-example">
+      <Code code={code} lang={lang} theme="github-light" />
+    </div>
+    {output && (
+      <div class="example-output">
+        <p>Output</p>
+        <pre>{output}</pre>
+      </div>
+    )}
+  </div>
+  <p class="copy-status" role="status"></p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".example-code-block").forEach((block) => {
+    const button = block.querySelector<HTMLButtonElement>(".code-header button");
+    const code = block.querySelector<HTMLElement>(".code-example code");
+    const status = block.querySelector<HTMLElement>(".copy-status");
+    if (!button || !code || !status) {
+      throw new Error("An example code panel is incomplete.");
+    }
+
+    if (!navigator.clipboard?.writeText) {
+      status.textContent = "Copy is unavailable. Select and copy the code manually.";
+      return;
+    }
+
+    button.disabled = false;
+    button.addEventListener("click", async () => {
+      const text = code.textContent;
+      if (text === null) {
+        status.textContent = "Could not read the example. Select and copy the code manually.";
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = "Copied to clipboard.";
+      } catch (error) {
+        console.error("Could not copy the example:", error);
+        status.textContent = "Could not copy. Select and copy the code manually.";
+      }
+    });
+  });
+</script>
+
+<style>
+  .code-panel {
+    margin-top: 1.25rem;
+    overflow: hidden;
+    border: 1px solid #dfe5eb;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid #dfe5eb;
+    background: #f5f8fa;
+    color: #526579;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .code-header button {
+    padding: 0.35rem 0.7rem;
+    border: 1px solid #b9c9d5;
+    border-radius: 6px;
+    background: #fff;
+    color: #285d83;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .code-header button:hover:not(:disabled) {
+    background: #edf4f9;
+  }
+
+  .code-header button:focus-visible {
+    outline: 2px solid #356f99;
+    outline-offset: 3px;
+  }
+
+  .code-header button:disabled {
+    color: #687581;
+    cursor: not-allowed;
+  }
+
+  .code-example :global(pre) {
+    margin: 0;
+    padding: 1.25rem;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .example-output {
+    padding: 0.9rem 1.25rem 1.1rem;
+    border-top: 1px solid #dfe5eb;
+    background: #f8fafc;
+    color: #526579;
+    font-size: 0.85rem;
+  }
+
+  .example-output p {
+    margin: 0 0 0.5rem;
+    font-weight: 600;
+  }
+
+  .example-output pre {
+    margin: 0;
+    overflow-x: auto;
+    color: #354d60;
+  }
+
+  .copy-status {
+    margin: 0;
+    color: #526579;
+    font-size: 0.85rem;
+  }
+
+  .copy-status:not(:empty) {
+    margin-top: 0.4rem;
+  }
+</style>

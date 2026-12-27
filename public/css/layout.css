@@ -196,25 +196,19 @@ body {
   gap: 20px;
 }
 
-.umi-footer-section {
+.umi-footer-nav {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 150px;
-}
-
-.umi-footer-title {
+  flex-wrap: wrap;
+  gap: 20px;
   font-weight: bold;
-  margin-bottom: 4px;
-  color: #eee;
 }
 
-.umi-footer-section a {
+.umi-footer-nav a {
   color: #ccc;
   text-decoration: none;
 }
 
-.umi-footer-section a:hover {
+.umi-footer-nav a:hover {
   color: #fff;
 }
 
@@ -403,7 +397,7 @@ body {
     display: flex;
   }
 
-  .umi-footer-section {
+  .umi-footer-nav {
     display: none;
   }
 }

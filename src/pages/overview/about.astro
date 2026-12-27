@@ -1,0 +1,211 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../styles/landing.css";
+---
+
+<Base title="About Umi‑Time">
+  <main class="landing about umi-region umi-pad">
+    <header class="introduction">
+      <h1>About Umi‑Time</h1>
+      <p class="lead">One universal time. Meaningful local context.</p>
+      <p>
+        Umi‑Time expresses the UTC day as a continuous 360‑umi cycle. The same
+        universal value applies everywhere on Earth, while longitude-based local
+        interpretation and optional solar context provide additional ways to
+        understand that shared moment.
+      </p>
+    </header>
+
+    <section class="landing-section" aria-labelledby="what-title">
+      <h2 id="what-title">What Is Umi‑Time?</h2>
+      <p>
+        Umi‑Time is a layered representation of UTC. Its universal value is
+        derived directly from UTC and remains independent of geographic location.
+      </p>
+      <p>
+        Longitude provides a separate local interpretation of that value, while
+        optional solar context adds information about the Sun's position and
+        related astronomical phenomena. These layers enrich the interpretation
+        of an instant without changing its universal representation.
+      </p>
+    </section>
+
+    <section class="landing-section" aria-labelledby="why-title">
+      <h2 id="why-title">Why Umi‑Time Exists</h2>
+      <p>
+        Civil time serves local communities through time zones and regional
+        conventions. But coordinating across those boundaries can require
+        navigating offsets, seasonal changes, and differing local rules.
+      </p>
+      <p>
+        UTC provides a stable universal reference for global coordination.
+        Umi‑Time builds on that foundation by expressing the UTC day as a
+        continuous 360‑umi cycle, with local interpretation available separately
+        when needed. It can coexist with existing timekeeping systems.
+      </p>
+      <p>
+        Umi‑Time was developed by Daniel Brannon in 2026 as an exploration of
+        how universal time and local experience might coexist within a single,
+        layered system.
+      </p>
+    </section>
+
+    <section class="landing-section" aria-labelledby="layers-title">
+      <h2 id="layers-title">How the Layers Fit Together</h2>
+      <dl class="layer-list">
+        <div>
+          <dt>Layer 0: UTC</dt>
+          <dd>The universal time reference underlying Umi‑Time.</dd>
+        </div>
+        <div>
+          <dt>Layer 1: Umi‑Time Representation</dt>
+          <dd>Expresses the UTC day as a shared 360‑umi cycle.</dd>
+        </div>
+        <div>
+          <dt>Layer 2: Local Interpretation</dt>
+          <dd>Uses longitude to provide local context without changing the universal value.</dd>
+        </div>
+        <div>
+          <dt>Layer 3: Solar Context</dt>
+          <dd>Adds optional astronomical information derived from time and geographic location.</dd>
+        </div>
+      </dl>
+      <p>
+        Each layer adds information or interpretation without changing the
+        universal time or the information in the preceding layers.
+      </p>
+    </section>
+
+    <section class="landing-section" aria-labelledby="different-title">
+      <h2 id="different-title">What Makes Umi‑Time Different</h2>
+      <ul class="characteristics">
+        <li>
+          <h3>Universal</h3>
+          <p>One shared Umi‑Time value everywhere, derived directly from UTC.</p>
+        </li>
+        <li>
+          <h3>Layered</h3>
+          <p>Universal representation, local interpretation, and solar context remain separate concerns.</p>
+        </li>
+        <li>
+          <h3>Locally meaningful</h3>
+          <p>Longitude provides local context without changing the underlying universal value.</p>
+        </li>
+        <li>
+          <h3>Human‑friendly</h3>
+          <p>The 360‑umi cycle offers a consistent way to visualize, compare, and communicate time.</p>
+        </li>
+        <li>
+          <h3>Compatible</h3>
+          <p>Umi‑Time builds directly on UTC and can coexist with systems that already use it.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="landing-section" aria-labelledby="explore-title">
+      <h2 id="explore-title">Explore Further</h2>
+      <ul class="card-grid">
+        <li>
+          <a class="resource-card" href="/overview/design/">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"></path>
+              <path d="m4 7.5 8 4.5 8-4.5M12 12v9"></path>
+            </svg>
+            <h3>Design Principles</h3>
+            <p>Learn about the foundational ideas guiding Umi‑Time.</p>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="resource-card" href="/spec/">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 5a2 2 0 0 1 2-2h13v17H6a2 2 0 0 1-2-2V5ZM4 17a2 2 0 0 1 2-2h13M8 7h7M8 10h7"></path>
+            </svg>
+            <h3>Specification</h3>
+            <p>Explore the formal definitions, mathematical rules, and representations.</p>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="resource-card" href="/overview/#demos-title">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 6v6l4 2"></path>
+            </svg>
+            <h3>Interactive Demos</h3>
+            <p>Experience Umi‑Time through the live Clock and World Map demonstrations.</p>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .about .landing-section > p {
+    max-width: 680px;
+    margin: 0.75rem 0 0;
+    color: #555;
+  }
+
+  .layer-list {
+    margin: 1.25rem 0 0;
+    padding: 0.5rem 1.25rem;
+    border: 1px solid #dfe5eb;
+    border-radius: 10px;
+    background: #f5f8fa;
+  }
+
+  .layer-list > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 0.5rem 1.5rem;
+    padding: 0.75rem 0;
+  }
+
+  .layer-list > div + div {
+    border-top: 1px solid #dfe5eb;
+  }
+
+  .layer-list dt,
+  .characteristics h3 {
+    color: #1d405c;
+    font-weight: 600;
+  }
+
+  .layer-list dd {
+    margin: 0;
+    color: #526579;
+  }
+
+  .characteristics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 2rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .characteristics h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.05rem;
+  }
+
+  .characteristics p {
+    margin: 0;
+    color: #526579;
+  }
+
+  @media (max-width: 700px) {
+    .layer-list > div,
+    .characteristics {
+      grid-template-columns: 1fr;
+    }
+
+    .layer-list > div {
+      gap: 0.2rem;
+    }
+  }
+</style>
