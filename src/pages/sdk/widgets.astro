@@ -1,0 +1,591 @@
+---
+import Base from "../../layouts/Base.astro";
+import { Code } from "astro:components";
+import { fingerprint } from "../../scripts/utils/fingerprint.js";
+import { groups } from "../../scripts/widgets-reference";
+---
+
+<Base>
+  <div class="umi-region umi-pad" id="umi-api">
+    <div id="umi-columns">
+      <nav id="umi-toc" aria-label="Table of contents">
+        <h2>Table of Contents</h2>
+        <ul>
+          <li>
+            <a href="#component-index">Component index</a>
+          </li>
+          <li>
+            <a href="#getting-started">Getting started</a>
+          </li>
+          <li>
+            <a href="#conventions">Conventions</a>
+          </li>
+          {groups.map((group) => (
+            <li>
+              <a href={`#${group.id}`}>{group.title}</a>
+              <ul class="toc-components">
+                {group.components.map((component) => (
+                  <li>
+                    <a href={`#${component.name}`}>{component.name}</a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+          <li>
+            <a href="#styling-example">Styling example</a>
+          </li>
+          <li>
+            <a href="#typescript">TypeScript</a>
+          </li>
+        </ul>
+      </nav>
+
+      <main id="umi-content">
+        <h1>Umi‑Time Web Components Reference</h1>
+        <p>
+          <code>@umi-time/widgets</code> provides reusable custom elements built
+          on the <a href="/sdk/api/">Umi‑Time JavaScript library</a>. A
+          universal Umi‑Time value is shared everywhere; longitude affects local
+          presentation, not that value. See the
+          <a href="https://github.com/umi-time/umi-widgets">
+            source repository
+          </a>
+          and the{" "}
+          <a href="https://www.npmjs.com/package/@umi-time/widgets">npm</a>
+          and <a href="https://jsr.io/@umi-time/widgets">JSR</a> packages.
+        </p>
+        <noscript>
+          <p>JavaScript is required for the interactive examples.</p>
+        </noscript>
+
+        <section>
+          <h2 id="component-index">Component index</h2>
+          <ul class="component-index">
+            {groups.flatMap((group) =>
+              group.components.map((component) => (
+                <li>
+                  <a href={`#${component.name}`}>
+                    <code>{component.name}</code>
+                  </a>{" "}
+                  — {component.purpose}
+                </li>
+              )),
+            )}
+          </ul>
+        </section>
+
+        <section>
+          <h2 id="getting-started">Getting started</h2>
+          <p>
+            Install from npm or JSR. The package includes <code>umi-time</code>{" "}
+            as a dependency.
+          </p>
+          <Code
+            code={`npm install @umi-time/widgets
+# Or: npx jsr add @umi-time/widgets`}
+            lang="bash"
+            theme="dracula"
+          />
+          <h3>1. Import the complete package</h3>
+          <p>
+            In a module bundled by your application, importing the root
+            registers all elements. For example, with a module-capable
+            development server:
+          </p>
+          <p>
+            In <code>index.html</code>:
+          </p>
+          <Code
+            code={`<umi-readout live seconds></umi-readout>
+<script type="module" src="./main.js"></script>`}
+            lang="html"
+            theme="dracula"
+          />
+          <p>
+            In <code>main.js</code>:
+          </p>
+          <Code
+            code={`import "@umi-time/widgets";`}
+            lang="js"
+            theme="dracula"
+          />
+          <h3>2. Import individual components</h3>
+          <p>
+            Each published <code>@umi-time/widgets/elements/...</code> entry
+            registers its component and any component dependencies it imports.
+            For example, the timeline entry also registers its rows and readout.
+            <code>umi-option</code> and <code>umi-timeline-row</code> are
+            registered by their parent entries, not separate package subpaths.
+          </p>
+          <Code
+            code={`import "@umi-time/widgets/elements/umi-clock";
+import "@umi-time/widgets/elements/umi-timeline";`}
+            lang="js"
+            theme="dracula"
+          />
+          <h3>3. Use the browser bundle</h3>
+          <p>
+            Without a module bundler, copy <code>dist/umi-widgets.min.js</code>
+            from the npm-installed package to your public assets. The bundle
+            includes its Umi‑Time dependency and registers all components:
+          </p>
+          <Code
+            code={`<script src="/assets/umi-widgets.min.js"></script>
+<umi-readout live seconds></umi-readout>`}
+            lang="html"
+            theme="dracula"
+          />
+          <p>
+            The examples below assume registration as above, except the explorer
+            example, which includes its own imports. Module imports use a
+            bundler or development server that resolves npm package names.
+          </p>
+        </section>
+
+        <section>
+          <h2 id="conventions">Conventions</h2>
+          <ul>
+            <li>
+              Coordinates are decimal degrees; east longitude is positive. Each
+              umi is four minutes.
+            </li>
+            <li>
+              Boolean handling varies: map flags, rotator <code>dark</code>, and
+              bouncing-clock <code>dark</code> use attribute presence, so even
+              <code>dark="false"</code> enables them. Readout/timestamp
+              <code>live</code>, readout <code>seconds</code>, and timeline
+              <code>live</code>/<code>show-phases</code> treat the literal
+              <code>"false"</code> as false. Clock/timeline <code>dark</code>{" "}
+              and option <code>checked</code> are true only for an empty value
+              or
+              <code>"true"</code>. Prefer an empty attribute to enable and
+              remove it to disable; JavaScript boolean properties are also
+              available.
+            </li>
+            <li>
+              Clock and map offsets are applied using UTC minute arithmetic:
+              <code>offset × 4</code> minutes. The JavaScript date setter
+              truncates fractional minutes.
+            </li>
+            <li>
+              Attribute tables list the corresponding JavaScript property and
+              its value type; a dash means there is no component property.
+              Built-in element properties and lifecycle callbacks are omitted.
+              Unless stated otherwise, components define no custom methods or
+              events.
+            </li>
+            <li>
+              Internal shadow DOM is not generally CSS-addressable. Use the
+              host, explicitly exposed parts, and documented custom properties.
+              No component claims automatic live announcements.
+            </li>
+          </ul>
+        </section>
+
+        {groups.map((group) => (
+          <section>
+            <h2 id={group.id}>{group.title}</h2>
+            {group.components.map((component) => (
+              <section
+                class="component-reference"
+                aria-labelledby={component.name}
+              >
+                <h3 id={component.name}>
+                  <code>&lt;{component.name}&gt;</code>
+                </h3>
+                <p>{component.purpose}</p>
+                <p>
+                  Import:{" "}
+                  <code>@umi-time/widgets/elements/{component.importName}</code>
+                </p>
+
+                {component.name === "umi-clock" && (
+                  <div class="demo">
+                    <p>
+                      Live example: use the explorer to change the clock's
+                      offset. On narrow screens, scroll the controls
+                      horizontally.
+                    </p>
+                    <div
+                      class="explorer-scroll"
+                      role="region"
+                      aria-label="Time explorer controls"
+                      tabindex="0"
+                    >
+                      <umi-time-explorer id="widget-demo-explorer"></umi-time-explorer>
+                    </div>
+                    <umi-clock
+                      id="widget-demo-clock"
+                      latitude="35.14"
+                      longitude="-120.64"
+                      size="240px"
+                    ></umi-clock>
+                  </div>
+                )}
+                {component.name === "umi-readout" && (
+                  <div class="demo">
+                    <umi-readout live seconds longitude="-120.64"></umi-readout>
+                  </div>
+                )}
+                {component.name === "umi-timestamp" && (
+                  <div class="demo">
+                    <umi-timestamp
+                      live
+                      format="yyyy-MM-ddUuuu:sss"
+                    ></umi-timestamp>
+                  </div>
+                )}
+                {component.name === "umi-world-map" && (
+                  <div class="demo">
+                    <umi-world-map live show-terminator show-pinned-clocks>
+                      <umi-location
+                        label="London"
+                        latitude="51.51"
+                        longitude="-0.13"
+                      ></umi-location>
+                    </umi-world-map>
+                  </div>
+                )}
+                {component.name === "umi-timeline" && (
+                  <div class="demo demo-timeline">
+                    <umi-timeline live show-phases>
+                      <umi-timeline-row
+                        label="London"
+                        latitude="51.51"
+                        longitude="-0.13"
+                      ></umi-timeline-row>
+                      <umi-timeline-row
+                        label="Tokyo"
+                        latitude="35.68"
+                        longitude="139.69"
+                      ></umi-timeline-row>
+                    </umi-timeline>
+                  </div>
+                )}
+                {component.name === "umi-time-explorer" && (
+                  <p>
+                    Try the connected explorer and clock in the{" "}
+                    <a href="#umi-clock">clock example</a>.
+                  </p>
+                )}
+                {component.name === "umi-options-menu" && (
+                  <div class="demo demo-menu">
+                    <umi-options-menu label="Display">
+                      <umi-option value="grid" checked>
+                        Show grid
+                      </umi-option>
+                      <umi-option value="labels">Show labels</umi-option>
+                    </umi-options-menu>
+                  </div>
+                )}
+                {component.name === "umi-tip-rotator" && (
+                  <div class="demo demo-tips">
+                    <umi-tip-rotator tip-delay="0" detail-delay="0">
+                      <umi-tip
+                        focus-on="Universal time"
+                        explanation="Everyone shares the same umi value."
+                      ></umi-tip>
+                      <umi-tip
+                        focus-on="Local context"
+                        explanation="Longitude changes the local presentation."
+                      ></umi-tip>
+                    </umi-tip-rotator>
+                  </div>
+                )}
+
+                <h4>HTML usage</h4>
+                <Code code={component.example} lang="html" theme="dracula" />
+                {component.notes && <p>{component.notes}</p>}
+
+                {component.attributes.length > 0 && (
+                  <>
+                    <h4>Attributes and JavaScript properties</h4>
+                    <div class="table-scroll">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Attribute</th>
+                            <th>Type</th>
+                            <th>Default</th>
+                            <th>Property</th>
+                            <th>Description</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {component.attributes.map((attribute) => (
+                            <tr>
+                              <td>
+                                <code>{attribute.name}</code>
+                              </td>
+                              <td>{attribute.type}</td>
+                              <td>
+                                <code>{attribute.default}</code>
+                              </td>
+                              <td>
+                                <code>{attribute.property}</code>
+                              </td>
+                              <td>{attribute.description}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </>
+                )}
+                {component.properties && (
+                  <p>
+                    <strong>Properties:</strong> {component.properties}
+                  </p>
+                )}
+                {component.methods && (
+                  <>
+                    <h4>Methods</h4>
+                    <ul>
+                      {component.methods.map((method) => {
+                        const [signature, description] = method.split(" — ");
+                        return (
+                          <li>
+                            <code>{signature}</code> — {description}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </>
+                )}
+                {component.event && (
+                  <>
+                    <h4>Events</h4>
+                    <p>{component.event}</p>
+                  </>
+                )}
+                <h4>Styling</h4>
+                <p>{component.styling}</p>
+                {component.accessibility && (
+                  <>
+                    <h4>Accessibility</h4>
+                    <p>{component.accessibility}</p>
+                  </>
+                )}
+              </section>
+            ))}
+          </section>
+        ))}
+
+        <section>
+          <h2 id="styling-example">Styling example</h2>
+          <p>
+            Use a part selector for the exposed readout parts; ordinary
+            selectors cannot reach other shadow DOM internals.
+          </p>
+          <Code
+            code={`umi-readout { font-size: 1.25rem; color: #285d83; }
+umi-readout::part(seconds) { opacity: 0.7; }`}
+            lang="css"
+            theme="dracula"
+          />
+        </section>
+
+        <section>
+          <h2 id="typescript">TypeScript</h2>
+          <p>
+            The package exports element classes and an opt-in tag-name map. Add
+            this to a declaration file for typed DOM queries:
+          </p>
+          <Code
+            code={`import type { UmiElementTagNameMap } from "@umi-time/widgets";
+declare global {
+  interface HTMLElementTagNameMap extends UmiElementTagNameMap {}
+}`}
+            lang="ts"
+            theme="dracula"
+          />
+          <p>
+            Timeline selection detail types are exported. The explorer and menu
+            detail interfaces are declared in their implementation but are not
+            exported by the package entry points; use the documented detail
+            shapes when typing those events.
+          </p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <link rel="stylesheet" href={fingerprint("/css/api.css")} />
+  <script>
+    import "@umi-time/widgets/elements/umi-clock";
+    import "@umi-time/widgets/elements/umi-readout";
+    import "@umi-time/widgets/elements/umi-timestamp";
+    import "@umi-time/widgets/elements/umi-world-map";
+    import "@umi-time/widgets/elements/umi-timeline";
+    import "@umi-time/widgets/elements/umi-time-explorer";
+    import "@umi-time/widgets/elements/umi-options-menu";
+    import "@umi-time/widgets/elements/umi-tip-rotator";
+    import type { UmiClock } from "@umi-time/widgets/elements/umi-clock";
+
+    const explorer = document.getElementById("widget-demo-explorer");
+    const clock = document.querySelector<UmiClock>("#widget-demo-clock");
+    if (!explorer || !clock)
+      throw new Error("The widget demonstration is incomplete.");
+    explorer.addEventListener("umi-time-change", (event) => {
+      clock.offset = (event as CustomEvent<{ offset: number }>).detail.offset;
+    });
+
+    const tocSections = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>("#umi-toc a[href^='#']"),
+      (link) => {
+        const heading = document.getElementById(link.hash.slice(1));
+        if (!heading) throw new Error(`Missing TOC target: ${link.hash}`);
+        return { link, heading };
+      },
+    );
+
+    function updateToc() {
+      let current = tocSections.find(
+        ({ heading }) =>
+          heading.getBoundingClientRect().top < window.innerHeight,
+      );
+      for (const section of tocSections) {
+        if (section.heading.getBoundingClientRect().top <= 24)
+          current = section;
+      }
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 1
+      ) {
+        current =
+          tocSections.find(({ link, heading }) => {
+            const top = heading.getBoundingClientRect().top;
+            return (
+              link.hash === window.location.hash &&
+              top >= 0 &&
+              top < window.innerHeight
+            );
+          }) ?? tocSections.at(-1);
+      }
+      for (const section of tocSections) {
+        const active = section === current;
+        section.link.classList.toggle("active", active);
+        if (active) section.link.setAttribute("aria-current", "location");
+        else section.link.removeAttribute("aria-current");
+      }
+    }
+
+    window.addEventListener("scroll", updateToc, { passive: true });
+    window.addEventListener("resize", updateToc);
+    window.addEventListener("hashchange", updateToc);
+    updateToc();
+  </script>
+</Base>
+
+<style>
+  #umi-api {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+  }
+  #umi-content h2,
+  #umi-content h3 {
+    scroll-margin-top: 1rem;
+  }
+  #umi-toc .toc-components {
+    padding-left: 0.8rem;
+  }
+  #umi-toc .toc-components a {
+    font-size: 0.82rem;
+  }
+  .component-index {
+    padding-left: 1.25rem;
+  }
+  .component-reference {
+    margin: 2rem 0 3rem;
+  }
+  .component-reference > h3 {
+    padding: 0.65rem 0.85rem;
+    border: 1px solid #dfe5eb;
+    border-left: 4px solid #557d9a;
+    border-radius: 6px;
+    background: #f5f8fa;
+    color: #285d83;
+    font-size: 1.15rem;
+    line-height: 1.4;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .component-reference > h3 code {
+    font-size: 1em;
+  }
+  .component-reference h4 {
+    margin-bottom: 0.4rem;
+  }
+  #umi-content p > code,
+  #umi-content li > code {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+  .table-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  th,
+  td {
+    padding: 0.4rem 0.55rem;
+    border: 1px solid #dfe5eb;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f5f8fa;
+  }
+  td:nth-child(-n + 4) code {
+    white-space: nowrap;
+  }
+  .demo {
+    margin: 1rem 0;
+    padding: 1rem;
+    border: 1px solid #dfe5eb;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .demo > p:first-child {
+    margin-top: 0;
+  }
+  .explorer-scroll {
+    overflow-x: auto;
+  }
+  .explorer-scroll > umi-time-explorer {
+    min-width: 360px;
+  }
+  .demo > umi-clock {
+    display: block;
+    width: 240px;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .demo-timeline {
+    overflow-x: auto;
+  }
+  .demo-timeline > umi-timeline {
+    min-width: 300px;
+  }
+  .demo-menu {
+    min-height: 7rem;
+  }
+  .demo-tips {
+    min-height: 5rem;
+  }
+
+  @media (max-width: 700px) {
+    #umi-content {
+      width: 100%;
+    }
+  }
+</style>
