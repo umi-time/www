@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@umi-time/widgets": "^1.0.1",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "umi-time": "^1.0.0"
   },
   "devDependencies": {
