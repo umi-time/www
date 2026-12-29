@@ -293,6 +293,16 @@ import "@umi-time/widgets/elements/umi-timeline";`}
                     </umi-tip-rotator>
                   </div>
                 )}
+                {component.name === "umi-demo-bouncing-clock" && (
+                  <p>
+                    <a href="/clock/">View the bouncing clock demo</a>.
+                  </p>
+                )}
+                {component.name === "umi-demo-world-map" && (
+                  <p>
+                    <a href="/world-map/">View the world map demo</a>.
+                  </p>
+                )}
 
                 <h4>HTML usage</h4>
                 <Code code={component.example} lang="html" theme="dracula" />
@@ -422,6 +432,7 @@ declare global {
     import "@umi-time/widgets/elements/umi-options-menu";
     import "@umi-time/widgets/elements/umi-tip-rotator";
     import type { UmiClock } from "@umi-time/widgets/elements/umi-clock";
+    import { initializeStaticToc } from "../../scripts/reference-toc";
 
     const explorer = document.getElementById("widget-demo-explorer");
     const clock = document.querySelector<UmiClock>("#widget-demo-clock");
@@ -431,50 +442,7 @@ declare global {
       clock.offset = (event as CustomEvent<{ offset: number }>).detail.offset;
     });
 
-    const tocSections = Array.from(
-      document.querySelectorAll<HTMLAnchorElement>("#umi-toc a[href^='#']"),
-      (link) => {
-        const heading = document.getElementById(link.hash.slice(1));
-        if (!heading) throw new Error(`Missing TOC target: ${link.hash}`);
-        return { link, heading };
-      },
-    );
-
-    function updateToc() {
-      let current = tocSections.find(
-        ({ heading }) =>
-          heading.getBoundingClientRect().top < window.innerHeight,
-      );
-      for (const section of tocSections) {
-        if (section.heading.getBoundingClientRect().top <= 24)
-          current = section;
-      }
-      if (
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 1
-      ) {
-        current =
-          tocSections.find(({ link, heading }) => {
-            const top = heading.getBoundingClientRect().top;
-            return (
-              link.hash === window.location.hash &&
-              top >= 0 &&
-              top < window.innerHeight
-            );
-          }) ?? tocSections.at(-1);
-      }
-      for (const section of tocSections) {
-        const active = section === current;
-        section.link.classList.toggle("active", active);
-        if (active) section.link.setAttribute("aria-current", "location");
-        else section.link.removeAttribute("aria-current");
-      }
-    }
-
-    window.addEventListener("scroll", updateToc, { passive: true });
-    window.addEventListener("resize", updateToc);
-    window.addEventListener("hashchange", updateToc);
-    updateToc();
+    initializeStaticToc("#umi-toc");
   </script>
 </Base>
 

@@ -1104,5 +1104,9 @@ U082:041S5/24+03`}
 
   <link rel="stylesheet" href={fingerprint("/css/api.css")} />
 
-  <script src={fingerprint("/js/api.js")} defer is:inline></script>
+  <script>
+    import { initializeGeneratedToc } from "../../scripts/reference-toc";
+
+    initializeGeneratedToc("#umi-content", "h2, h3, h4, h5, h6");
+  </script>
 </Base>

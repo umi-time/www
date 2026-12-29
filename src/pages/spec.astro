@@ -24,10 +24,14 @@ import { fingerprint } from "../scripts/utils/fingerprint.js";
       };
     </script>
     <script is:inline src={fingerprint("/vendor/mathjax-full/es5/tex-mml-chtml.js")}></script>
-    <script is:inline src={fingerprint("/js/spec.js")} defer></script>
   </slot>
 
 
   <!-- Processed HTML spec content -->
   <div set:html={specHtml}></div>
+  <script>
+    import { initializeGeneratedToc } from "../scripts/reference-toc";
+
+    initializeGeneratedToc("#umi-spec-content", "h2, h3");
+  </script>
 </Base>
